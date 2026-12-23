@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Hidden Cost of Taker Fees at 10×–50× Leverage | PerpLab</title>
+  <meta name="description" content="Quantifying fee drag on win rate, breakeven price, and strategy expectancy across frequent perp trades.">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/guides/hidden-cost-taker-fees/">
+  <meta property="og:title" content="The Hidden Cost of Taker Fees at 10×–50× Leverage | PerpLab">
+  <meta property="og:description" content="Quantifying fee drag on win rate, breakeven price, and strategy expectancy across frequent perp trades.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/guides/hidden-cost-taker-fees/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/liquidation-calculator/" class="">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="active">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / The Hidden Cost of Taker Fees at 10×–50× Leverage</div>
+        <article class="prose section"><h1>The Hidden Cost of Taker Fees at 10×–50× Leverage</h1>
+      <p>At <code>10 bps</code> round-trip taker fees, executing 100 trades at <code>10×</code> effective leverage consumes <strong>100% of starting account equity in fees alone</strong> — before counting slippage or adverse selection.</p>
+      <h2>Checklist to Cut Fee Drag</h2>
+      <ul>
+        <li>Measure strategy expectancy <em>net of fees</em> in R-multiples, never gross.</li>
+        <li>Avoid tight stops under 0.4% when using market orders: fees alone consume 25%+ of your risk budget.</li>
+        <li>Use post-only limit entries on liquid pairs like BTC, ETH, and SOL.</li>
+      </ul></article>
+        <section class="cta-band">
+    <div>
+      <h3>Trade with Lower Perp Fees</h3>
+      <p>Compare live maker/taker fee tiers on Bybit and OKX before sizing leveraged positions.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+    </div>
+  </section>
+        <section class="section"><div class="pill-grid"><a class="pill-link" href="/guides/bybit-vs-okx-perp-fees/">Bybit vs OKX Perpetual Fees (2026)</a><a class="pill-link" href="/guides/funding-rate-arbitrage-math/">Funding Rate Arbitrage Math</a><a class="pill-link" href="/guides/isolated-vs-cross-liquidation-formula/">Isolated vs Cross Margin Liquidation Formulas Explained</a><a class="pill-link" href="/guides/concentrated-liquidity-math/">Concentrated Liquidity (CLMM) Math</a></div></section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    </div>
+  </footer>
+  
+</body>
+</html>

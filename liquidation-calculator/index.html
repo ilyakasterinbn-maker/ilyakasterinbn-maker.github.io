@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perpetual Liquidation, Margin &amp; Fee Calculator | PerpLab</title>
+  <meta name="description" content="Calculate exact isolated and cross liquidation prices, maker/taker trading fees, funding PnL, and breakeven prices with live Bybit v5 feeds.">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/liquidation-calculator/">
+  <meta property="og:title" content="Perpetual Liquidation, Margin &amp; Fee Calculator | PerpLab">
+  <meta property="og:description" content="Calculate exact isolated and cross liquidation prices, maker/taker trading fees, funding PnL, and breakeven prices with live Bybit v5 feeds.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/liquidation-calculator/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PerpLab Liquidation Calculator","url":"https://ilyakasterinbn-maker.github.io/liquidation-calculator/","description":"Exact perpetual futures liquidation and fee calculator.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/liquidation-calculator/" class="active">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<section class="hero"><h1>Perpetual Liquidation &amp; Fee Calculator</h1><p>Model exact isolated or cross margin liquidation prices, MMR, funding drag, and maker vs taker fees across Bybit and OKX.</p></section><section id="liq-tool" data-sym="BTC" data-mmr="0.005" class="tool-layout">
+    <div class="card">
+      <div class="field">
+        <label>Side <span id="live-coin-price" class="muted">$47,283.80</span></label>
+        <div class="seg">
+          <button id="btn-long" type="button" class="active-long">Long</button>
+          <button id="btn-short" type="button">Short</button>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label for="liq-ex">Exchange</label>
+          <select id="liq-ex"><option value="bybit">Bybit (5.5 bps taker)</option><option value="okx">OKX (5.0 bps taker)</option></select>
+        </div>
+        <div class="field"><label for="liq-mode">Margin Mode</label>
+          <select id="liq-mode"><option value="isolated">Isolated</option><option value="cross">Cross (2× wallet)</option></select>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label for="liq-entry">Entry Price (USD)</label><input id="liq-entry" type="number" step="any" value="47283.8"></div>
+        <div class="field"><label for="liq-exit">Exit Price (USD)</label><input id="liq-exit" type="number" step="any" value="49648"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label for="liq-margin">Margin (USDT)</label><input id="liq-margin" type="number" step="any" value="1000"></div>
+        <div class="field"><label for="liq-lev">Leverage (×)</label><input id="liq-lev" type="number" min="1" max="125" step="1" value="10"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label for="liq-order">Order Type</label>
+          <select id="liq-order"><option value="taker">Taker (market)</option><option value="maker">Maker (limit)</option></select>
+        </div>
+        <div class="field"><label for="liq-hours">Hold Time (hours)</label><input id="liq-hours" type="number" min="0" step="8" value="24"></div>
+      </div>
+      <div class="field"><label for="liq-fund">8h Funding Rate (%)</label><input id="liq-fund" type="number" step="0.0001" value="0.0100"></div>
+    </div>
+    <div>
+      <div class="grid grid-2" style="margin-bottom:16px">
+        <div class="kpi"><div class="label">Est. Liquidation Price</div><div id="out-liq" class="val warn">—</div><div id="out-dist" class="sub">—</div></div>
+        <div class="kpi"><div class="label">Net PnL (after fees &amp; funding)</div><div id="out-net" class="val">—</div><div id="out-roe" class="sub">—</div></div>
+        <div class="kpi"><div class="label">Breakeven Exit Price</div><div id="out-be" class="val">—</div><div id="out-notional" class="sub">—</div></div>
+        <div class="kpi"><div class="label">Trading Fees / Funding</div><div id="out-fees" class="val">—</div><div class="sub">Funding PnL: <span id="out-fund">—</span> · <span id="out-mmr">—</span></div></div>
+      </div>
+      <div class="card">
+        <h3>BTCUSDT Leverage Risk Matrix (Isolated, $1,000 Margin)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th class="num">Lev</th><th class="num">Notional</th><th class="num">Liq Price</th><th class="num">Distance</th><th class="num">RT Fees</th><th class="num">Net PnL</th></tr></thead>
+            <tbody id="liq-lev-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section><section class="cta-band">
+    <div>
+      <h3>Trade with Lower Perp Fees</h3>
+      <p>Compare live maker/taker fee tiers on Bybit and OKX before sizing leveraged positions.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+    </div>
+  </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/assets/tools.js"></script>
+</body>
+</html>

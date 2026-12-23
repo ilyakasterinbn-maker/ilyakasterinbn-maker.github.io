@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concentrated Liquidity (CLMM) Math: Uniswap v3 &amp; Raydium | PerpLab</title>
+  <meta name="description" content="How tick bounds [Pa, Pb] multiply capital efficiency and amplify impermanent loss versus full-range AMMs.">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/guides/concentrated-liquidity-math/">
+  <meta property="og:title" content="Concentrated Liquidity (CLMM) Math: Uniswap v3 &amp; Raydium | PerpLab">
+  <meta property="og:description" content="How tick bounds [Pa, Pb] multiply capital efficiency and amplify impermanent loss versus full-range AMMs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/guides/concentrated-liquidity-math/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/liquidation-calculator/" class="">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="active">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Concentrated Liquidity (CLMM) Math: Uniswap v3 &amp; Raydium</div>
+        <article class="prose section"><h1>Concentrated Liquidity (CLMM) Math: Uniswap v3 &amp; Raydium</h1>
+      <p>Concentrated liquidity AMMs (Uniswap v3, Raydium CLMM, Orca Whirlpools) restrict liquidity <code>L</code> to a chosen price interval <code>[P_a, P_b]</code>. Tighter ranges earn dramatically more fee yield per dollar — but convert 100% into the depreciating asset when price exits the band.</p>
+      <h2>Capital Efficiency Multiplier</h2>
+      <pre class="code-block">efficiency = 1 / (1 - sqrt(P_a / P_b))</pre>
+      <p>For a <code>±20%</code> range (<code>P_a = 0.8 P_0</code>, <code>P_b = 1.2 P_0</code>), your capital behaves like roughly <strong>5.4×</strong> as much full-range v2 liquidity — and impermanent loss is magnified by the exact same factor once price moves away from entry.</p>
+      <p>Model any range with fees and HODL comparison in our <a href="/clmm-impermanent-loss/">CLMM Impermanent Loss Simulator</a>.</p></article>
+        <section class="cta-band">
+    <div>
+      <h3>Trade with Lower Perp Fees</h3>
+      <p>Compare live maker/taker fee tiers on Bybit and OKX before sizing leveraged positions.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+    </div>
+  </section>
+        <section class="section"><div class="pill-grid"><a class="pill-link" href="/guides/bybit-vs-okx-perp-fees/">Bybit vs OKX Perpetual Fees (2026)</a><a class="pill-link" href="/guides/funding-rate-arbitrage-math/">Funding Rate Arbitrage Math</a><a class="pill-link" href="/guides/isolated-vs-cross-liquidation-formula/">Isolated vs Cross Margin Liquidation Formulas Explained</a><a class="pill-link" href="/guides/kelly-criterion-crypto-perps/">Kelly Criterion &amp; Fractional Sizing for Crypto Perpetuals</a></div></section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    </div>
+  </footer>
+  
+</body>
+</html>

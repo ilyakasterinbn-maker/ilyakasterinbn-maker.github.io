@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto Position Sizer, Kelly Criterion &amp; Monte Carlo Simulator | PerpLab</title>
+  <meta name="description" content="Calculate exact risk-based position size, effective leverage, fee-adjusted R:R, Half Kelly fraction, and 400-path Monte Carlo drawdown odds.">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/position-sizer/">
+  <meta property="og:title" content="Crypto Position Sizer, Kelly Criterion &amp; Monte Carlo Simulator | PerpLab">
+  <meta property="og:description" content="Calculate exact risk-based position size, effective leverage, fee-adjusted R:R, Half Kelly fraction, and 400-path Monte Carlo drawdown odds.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/position-sizer/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PerpLab Position Sizer","url":"https://ilyakasterinbn-maker.github.io/position-sizer/","description":"Position sizing, Kelly criterion, and Monte Carlo simulator.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/liquidation-calculator/" class="">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="">CLMM IL Sim</a><a href="/position-sizer/" class="active">Position Sizer</a><a href="/guides/" class="">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<section class="hero"><h1>Position Sizer, Kelly &amp; Monte Carlo Simulator</h1><p>Size perpetual trades from exact stop-loss risk, inspect fee-adjusted expectancy, and visualize drawdown across 400 simulated equity paths.</p></section>
+    <section id="pos-tool" class="tool-layout">
+      <div class="card">
+        <div class="row-2">
+          <div class="field"><label for="pos-eq">Account Equity ($)</label><input id="pos-eq" type="number" value="5000" step="100"></div>
+          <div class="field"><label for="pos-risk">Risk per Trade (%)</label><input id="pos-risk" type="number" value="1.5" step="0.1"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="pos-entry">Entry Price ($)</label><input id="pos-entry" type="number" value="47283.8" step="any"></div>
+          <div class="field"><label for="pos-stop">Stop Loss ($)</label><input id="pos-stop" type="number" value="46102" step="any"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="pos-target">Take Profit ($)</label><input id="pos-target" type="number" value="50594" step="any"></div>
+          <div class="field"><label for="pos-wr">Win Rate (%)</label><input id="pos-wr" type="number" value="45" min="5" max="95" step="1"></div>
+        </div>
+        <div class="field"><label for="pos-fee">Round-Trip Fee (bps)</label><input id="pos-fee" type="number" value="11" step="0.5"></div>
+      </div>
+      <div>
+        <div class="grid grid-2">
+          <div class="kpi"><div class="label">Recommended Notional</div><div id="out-pos-notional" class="val">—</div><div id="out-pos-lev" class="sub">—</div></div>
+          <div class="kpi"><div class="label">Dollar Risk / Stop</div><div id="out-pos-risk" class="val warn">—</div><div id="out-pos-stop" class="sub">—</div></div>
+          <div class="kpi"><div class="label">Net R:R &amp; Expectancy</div><div id="out-pos-rr" class="val">—</div><div id="out-pos-exp" class="sub">—</div></div>
+          <div class="kpi"><div class="label">Half Kelly Suggestion</div><div id="out-pos-kelly" class="val pos">—</div><div id="out-pos-kelly-full" class="sub">—</div></div>
+          <div class="kpi"><div class="label">100-Trade Median Equity</div><div id="out-mc-med" class="val">—</div><div id="out-mc-range" class="sub">—</div></div>
+          <div class="kpi"><div class="label">95th Pct Max Drawdown</div><div id="out-mc-dd" class="val neg">—</div><div id="out-mc-ruin" class="sub">—</div></div>
+        </div>
+        <div class="canvas-box"><canvas id="mc-canvas"></canvas></div>
+      </div>
+    </section><section class="cta-band">
+    <div>
+      <h3>Trade with Lower Perp Fees</h3>
+      <p>Compare live maker/taker fee tiers on Bybit and OKX before sizing leveraged positions.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+    </div>
+  </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/assets/tools.js"></script>
+</body>
+</html>

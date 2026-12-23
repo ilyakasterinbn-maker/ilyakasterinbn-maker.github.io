@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delta-Neutral Carry Strategy Checklist (2026) | PerpLab</title>
+  <meta name="description" content="Operational checklist before entering cross-exchange funding-rate carry positions on Bybit and OKX.">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/guides/delta-neutral-carry-checklist/">
+  <meta property="og:title" content="Delta-Neutral Carry Strategy Checklist (2026) | PerpLab">
+  <meta property="og:description" content="Operational checklist before entering cross-exchange funding-rate carry positions on Bybit and OKX.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/guides/delta-neutral-carry-checklist/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/liquidation-calculator/" class="">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="active">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Delta-Neutral Carry Strategy Checklist (2026)</div>
+        <article class="prose section"><h1>Delta-Neutral Carry Strategy Checklist (2026)</h1>
+      <ol>
+        <li>Check 24h turnover on both venues (&gt;$5M preferred to avoid thin-book exit slippage).</li>
+        <li>Calculate exact fee breakeven days — skip trades where breakeven exceeds 5 days.</li>
+        <li>Keep leverage ≤ 2–3× per leg and maintain rebalancing buffer on the losing side during sharp trends.</li>
+        <li>Verify funding interval alignment (both Bybit and OKX settle every 8 hours on major pairs; check exceptions on high-vol coins).</li>
+        <li>Monitor funding sign flips every 8h epoch; close cleanly when spread collapses below fee hurdle.</li>
+      </ol></article>
+        <section class="cta-band">
+    <div>
+      <h3>Trade with Lower Perp Fees</h3>
+      <p>Compare live maker/taker fee tiers on Bybit and OKX before sizing leveraged positions.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+    </div>
+  </section>
+        <section class="section"><div class="pill-grid"><a class="pill-link" href="/guides/bybit-vs-okx-perp-fees/">Bybit vs OKX Perpetual Fees (2026)</a><a class="pill-link" href="/guides/funding-rate-arbitrage-math/">Funding Rate Arbitrage Math</a><a class="pill-link" href="/guides/isolated-vs-cross-liquidation-formula/">Isolated vs Cross Margin Liquidation Formulas Explained</a><a class="pill-link" href="/guides/concentrated-liquidity-math/">Concentrated Liquidity (CLMM) Math</a></div></section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    </div>
+  </footer>
+  
+</body>
+</html>

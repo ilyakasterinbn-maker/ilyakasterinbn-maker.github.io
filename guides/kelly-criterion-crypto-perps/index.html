@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelly Criterion &amp; Fractional Sizing for Crypto Perpetuals | PerpLab</title>
+  <meta name="description" content="Why full Kelly blows up accounts under fat-tailed crypto returns, and how Half/Quarter Kelly protects drawdown.">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/guides/kelly-criterion-crypto-perps/">
+  <meta property="og:title" content="Kelly Criterion &amp; Fractional Sizing for Crypto Perpetuals | PerpLab">
+  <meta property="og:description" content="Why full Kelly blows up accounts under fat-tailed crypto returns, and how Half/Quarter Kelly protects drawdown.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/guides/kelly-criterion-crypto-perps/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/liquidation-calculator/" class="">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="active">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Kelly Criterion &amp; Fractional Sizing for Crypto Perpetuals</div>
+        <article class="prose section"><h1>Kelly Criterion &amp; Fractional Sizing for Crypto Perpetuals</h1>
+      <p>Given win probability <code>p</code> and payoff ratio <code>R</code> (net reward divided by net loss after fees), the optimal growth-maximizing bet fraction is:</p>
+      <pre class="code-block">f* = p - (1 - p) / R</pre>
+      <p>In crypto perpetuals, estimated win rates carry parameter error and returns exhibit heavy tails and gap liquidations. Betting <strong>Half Kelly (0.5 × f*)</strong> captures ~75% of theoretical log-growth while cutting variance by 75% and dramatically reducing 50% drawdown probability.</p>
+      <p>Simulate 400 equity paths with your own strategy stats using the <a href="/position-sizer/">Position Sizer &amp; Monte Carlo Simulator</a>.</p></article>
+        <section class="cta-band">
+    <div>
+      <h3>Trade with Lower Perp Fees</h3>
+      <p>Compare live maker/taker fee tiers on Bybit and OKX before sizing leveraged positions.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+    </div>
+  </section>
+        <section class="section"><div class="pill-grid"><a class="pill-link" href="/guides/bybit-vs-okx-perp-fees/">Bybit vs OKX Perpetual Fees (2026)</a><a class="pill-link" href="/guides/funding-rate-arbitrage-math/">Funding Rate Arbitrage Math</a><a class="pill-link" href="/guides/isolated-vs-cross-liquidation-formula/">Isolated vs Cross Margin Liquidation Formulas Explained</a><a class="pill-link" href="/guides/concentrated-liquidity-math/">Concentrated Liquidity (CLMM) Math</a></div></section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    </div>
+  </footer>
+  
+</body>
+</html>

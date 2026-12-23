@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AVAX/USDC CLMM Impermanent Loss Calculator | PerpLab</title>
+  <meta name="description" content="Simulate Uniswap v3 and Raydium CLMM impermanent loss for AVAX/USDC with interactive LP vs HODL chart and fee breakeven.">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/clmm/avax-usdc/">
+  <meta property="og:title" content="AVAX/USDC CLMM Impermanent Loss Calculator | PerpLab">
+  <meta property="og:description" content="Simulate Uniswap v3 and Raydium CLMM impermanent loss for AVAX/USDC with interactive LP vs HODL chart and fee breakeven.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/clmm/avax-usdc/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AVAX/USDC CLMM Simulator","url":"https://ilyakasterinbn-maker.github.io/clmm/avax-usdc/","description":"Concentrated liquidity simulator for AVAX/USDC.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the capital efficiency of a AVAX/USDC range [32, 55]?","acceptedAnswer":{"@type":"Answer","text":"Compared to a full-range v2 pool, this concentrated range delivers 4.22× capital efficiency — earning significantly higher fees while price remains inside the band."}},{"@type":"Question","name":"How much impermanent loss hits AVAX/USDC on a +25% move?","acceptedAnswer":{"@type":"Answer","text":"At +25% from entry ($52.500), pure impermanent loss for range [32, 55] is -4.89% ($-550.10 on $10,000), before accounting for accrued trading fees."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/liquidation-calculator/" class="">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="active">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/clmm-impermanent-loss/">CLMM IL Sim</a> / AVAX/USDC</div>
+        <section class="hero"><h1>AVAX/USDC Impermanent Loss Simulator</h1><p>Exact concentrated liquidity modeling for AVAX/USDC pools (Uniswap v3, Raydium CLMM, Orca Whirlpools).</p></section>
+        <section id="clmm-tool" class="tool-layout">
+    <div class="card">
+      <div class="row-2">
+        <div class="field"><label for="clmm-p0">Entry Price (AVAX/USDC)</label><input id="clmm-p0" type="number" step="any" value="42"></div>
+        <div class="field"><label for="clmm-now">Simulated Price</label><input id="clmm-now" type="number" step="any" value="48.3"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label for="clmm-min">Lower Bound</label><input id="clmm-min" type="number" step="any" value="32"></div>
+        <div class="field"><label for="clmm-max">Upper Bound</label><input id="clmm-max" type="number" step="any" value="55"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label for="clmm-cap">Deposit (USD)</label><input id="clmm-cap" type="number" step="100" value="10000"></div>
+        <div class="field"><label for="clmm-days">Days Held</label><input id="clmm-days" type="number" step="1" value="30"></div>
+      </div>
+      <div class="field"><label for="clmm-apr">Est. Pool Fee APR (%)</label><input id="clmm-apr" type="number" step="1" value="58"></div>
+      <p class="muted" style="font-size:12.5px">Exact Uniswap v3 / Raydium CLMM virtual liquidity math. Volatility tier: High.</p>
+    </div>
+    <div>
+      <div class="grid grid-2">
+        <div class="kpi"><div class="label">Impermanent Loss</div><div id="out-clmm-il" class="val neg">—</div><div id="out-clmm-il-usd" class="sub">—</div></div>
+        <div class="kpi"><div class="label">LP Value + Fees</div><div id="out-clmm-net" class="val">—</div><div id="out-clmm-net-diff" class="sub">—</div></div>
+        <div class="kpi"><div class="label">LP Value (no fees) vs HODL</div><div id="out-clmm-lp" class="val">—</div><div class="sub">HODL: <span id="out-clmm-hodl">—</span> · Fees: <span id="out-clmm-fees">—</span></div></div>
+        <div class="kpi"><div class="label">Capital Efficiency vs v2</div><div id="out-clmm-eff" class="val pos">—</div><div id="out-clmm-range" class="sub">—</div></div>
+      </div>
+      <div class="canvas-box"><canvas id="clmm-canvas"></canvas></div>
+    </div>
+  </section>
+        <section class="section card">
+          <h2>30-Day AVAX/USDC Price Scenarios ($10,000 LP, 58% Fee APR)</h2>
+          <div class="table-wrap"><table><thead><tr><th>Move</th><th class="num">Price</th><th class="num">IL %</th><th class="num">LP (no fees)</th><th class="num">Net w/ Fees</th><th class="num">Status</th></tr></thead>
+          <tbody><tr><td><strong>-25%</strong></td><td class="num">$31.500</td><td class="num neg">-8.07%</td><td class="num">$8,048.30</td><td class="num neg">$8,525.01</td><td class="num">Out</td></tr><tr><td><strong>-10%</strong></td><td class="num">$37.800</td><td class="num neg">-1.09%</td><td class="num">$9,397.98</td><td class="num pos">$9,874.69</td><td class="num">In Range</td></tr><tr><td><strong>+0%</strong></td><td class="num">$42.000</td><td class="num pos">0.00%</td><td class="num">$10,000.00</td><td class="num pos">$10,476.71</td><td class="num">In Range</td></tr><tr><td><strong>+10%</strong></td><td class="num">$46.200</td><td class="num neg">-0.90%</td><td class="num">$10,403.98</td><td class="num pos">$10,880.69</td><td class="num">In Range</td></tr><tr><td><strong>+25%</strong></td><td class="num">$52.500</td><td class="num neg">-4.89%</td><td class="num">$10,695.01</td><td class="num neg">$11,171.72</td><td class="num">In Range</td></tr><tr><td><strong>+50%</strong></td><td class="num">$63.000</td><td class="num neg">-14.18%</td><td class="num">$10,718.90</td><td class="num neg">$11,195.61</td><td class="num">Out</td></tr></tbody></table></div>
+        </section>
+        <section class="cta-band">
+    <div>
+      <h3>Hedge AVAX LP Exposure</h3>
+      <p>Short AVAX perpetuals on Bybit or OKX to neutralize downside impermanent loss.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+    </div>
+  </section>
+        <section class="section faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <details><summary>What is the capital efficiency of a AVAX/USDC range [32, 55]?</summary><p>Compared to a full-range v2 pool, this concentrated range delivers 4.22× capital efficiency — earning significantly higher fees while price remains inside the band.</p></details>
+    <details><summary>How much impermanent loss hits AVAX/USDC on a +25% move?</summary><p>At +25% from entry ($52.500), pure impermanent loss for range [32, 55] is -4.89% ($-550.10 on $10,000), before accounting for accrued trading fees.</p></details>
+  </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/assets/tools.js"></script>
+</body>
+</html>

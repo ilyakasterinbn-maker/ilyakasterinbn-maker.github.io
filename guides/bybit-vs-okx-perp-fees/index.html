@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bybit vs OKX Perpetual Fees (2026): Real Cost Breakdown | PerpLab</title>
+  <meta name="description" content="Compare maker, taker, and funding mechanics on Bybit and OKX USDT perpetual futures across leverage tiers.">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/guides/bybit-vs-okx-perp-fees/">
+  <meta property="og:title" content="Bybit vs OKX Perpetual Fees (2026): Real Cost Breakdown | PerpLab">
+  <meta property="og:description" content="Compare maker, taker, and funding mechanics on Bybit and OKX USDT perpetual futures across leverage tiers.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/guides/bybit-vs-okx-perp-fees/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/liquidation-calculator/" class="">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="active">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Bybit vs OKX Perpetual Fees (2026): Real Cost Breakdown</div>
+        <article class="prose section"><h1>Bybit vs OKX Perpetual Fees (2026): Real Cost Breakdown</h1>
+      <p>On leveraged perpetual futures, trading fees compound against your <strong>notional position size</strong>, not your margin. At 20× leverage, a single 5.5 bps taker entry and exit costs <code>2.20%</code> of your margin before the chart even moves.</p>
+      <h2>Standard VIP-0 Fee Schedule</h2>
+      <div class="table-wrap"><table><thead><tr><th>Exchange</th><th class="num">Maker</th><th class="num">Taker</th><th class="num">RT Taker (10×)</th><th class="num">RT Taker (25×)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bybit</strong></td><td class="num">0.020% (2 bps)</td><td class="num">0.055% (5.5 bps)</td><td class="num">1.10% of margin</td><td class="num">2.75% of margin</td></tr>
+        <tr><td><strong>OKX</strong></td><td class="num">0.020% (2 bps)</td><td class="num">0.050% (5.0 bps)</td><td class="num">1.00% of margin</td><td class="num">2.50% of margin</td></tr>
+        <tr><td><strong>Binance</strong></td><td class="num">0.020% (2 bps)</td><td class="num">0.050% (5.0 bps)</td><td class="num">1.00% of margin</td><td class="num">2.50% of margin</td></tr>
+      </tbody></table></div>
+      <h2>How Limit (Maker) Orders Save 60%+</h2>
+      <p>Switching both entry and exit from market (taker) to post-only limit (maker) drops round-trip cost on Bybit from <code>11 bps</code> to <code>4 bps</code> — saving <strong>$700 per $1,000,000 of notional volume</strong>.</p>
+      <p>Test your exact trade fees and breakeven exit price in the <a href="/liquidation-calculator/">Liquidation &amp; Fee Calculator</a>.</p></article>
+        <section class="cta-band">
+    <div>
+      <h3>Trade with Lower Perp Fees</h3>
+      <p>Compare live maker/taker fee tiers on Bybit and OKX before sizing leveraged positions.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+    </div>
+  </section>
+        <section class="section"><div class="pill-grid"><a class="pill-link" href="/guides/funding-rate-arbitrage-math/">Funding Rate Arbitrage Math</a><a class="pill-link" href="/guides/isolated-vs-cross-liquidation-formula/">Isolated vs Cross Margin Liquidation Formulas Explained</a><a class="pill-link" href="/guides/concentrated-liquidity-math/">Concentrated Liquidity (CLMM) Math</a><a class="pill-link" href="/guides/kelly-criterion-crypto-perps/">Kelly Criterion &amp; Fractional Sizing for Crypto Perpetuals</a></div></section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    </div>
+  </footer>
+  
+</body>
+</html>

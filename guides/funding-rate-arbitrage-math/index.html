@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funding Rate Arbitrage Math: APR, Fees &amp; Breakeven Days | PerpLab</title>
+  <meta name="description" content="Exact delta-neutral cash-and-carry formulas for Bybit vs OKX funding-rate arbitrage with real fee breakevens.">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/guides/funding-rate-arbitrage-math/">
+  <meta property="og:title" content="Funding Rate Arbitrage Math: APR, Fees &amp; Breakeven Days | PerpLab">
+  <meta property="og:description" content="Exact delta-neutral cash-and-carry formulas for Bybit vs OKX funding-rate arbitrage with real fee breakevens.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/guides/funding-rate-arbitrage-math/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/liquidation-calculator/" class="">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="active">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Funding Rate Arbitrage Math: APR, Fees &amp; Breakeven Days</div>
+        <article class="prose section"><h1>Funding Rate Arbitrage Math: APR, Fees &amp; Breakeven Days</h1>
+      <p>Cross-exchange funding arbitrage pairs a <strong>short perpetual</strong> on the venue paying a higher positive funding rate with an equal-notional <strong>long perpetual</strong> on the venue paying a lower (or negative) rate.</p>
+      <h2>Core Equations</h2>
+      <pre class="code-block">legNotional = (totalCapital / 2) × leverage
+incomePer8h = legNotional × |rateBybit - rateOKX|
+annualAPR   = (incomePer8h × 3 × 365) / totalCapital
+roundTripFee = 2 × legNotional × (feeBybit + feeOKX)
+breakevenDays = (roundTripFee / incomePer8h) / 3</pre>
+      <h2>Why Most Traders Overestimate Funding APR</h2>
+      <ul>
+        <li><strong>Spread persistence:</strong> Spikes above 100% APR rarely stay open for 30 days; check breakeven days first.</li>
+        <li><strong>Liquidation buffer:</strong> Even though the portfolio is delta-neutral, one leg loses during sharp rallies and can get liquidated if leverage exceeds ~3× without auto-rebalancing.</li>
+        <li><strong>Execution slippage:</strong> Thin altcoin spreads add 5–15 bps beyond headline taker fees.</li>
+      </ul>
+      <p>Scan live spreads right now in our <a href="/funding-scanner/">Bybit vs OKX Funding Scanner</a>.</p></article>
+        <section class="cta-band">
+    <div>
+      <h3>Trade with Lower Perp Fees</h3>
+      <p>Compare live maker/taker fee tiers on Bybit and OKX before sizing leveraged positions.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+    </div>
+  </section>
+        <section class="section"><div class="pill-grid"><a class="pill-link" href="/guides/bybit-vs-okx-perp-fees/">Bybit vs OKX Perpetual Fees (2026)</a><a class="pill-link" href="/guides/isolated-vs-cross-liquidation-formula/">Isolated vs Cross Margin Liquidation Formulas Explained</a><a class="pill-link" href="/guides/concentrated-liquidity-math/">Concentrated Liquidity (CLMM) Math</a><a class="pill-link" href="/guides/kelly-criterion-crypto-perps/">Kelly Criterion &amp; Fractional Sizing for Crypto Perpetuals</a></div></section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    </div>
+  </footer>
+  
+</body>
+</html>
