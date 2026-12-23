@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INITUSDT Live Funding Rate &amp; Arbitrage Calculator | PerpLab</title>
+  <meta name="description" content="Live INIT perpetual funding rate on Bybit vs OKX with annualized carry APR, delta-neutral sizing, and round-trip fee breakeven.">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/funding/init-usdt/">
+  <meta property="og:title" content="INITUSDT Live Funding Rate &amp; Arbitrage Calculator | PerpLab">
+  <meta property="og:description" content="Live INIT perpetual funding rate on Bybit vs OKX with annualized carry APR, delta-neutral sizing, and round-trip fee breakeven.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/funding/init-usdt/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"INIT Funding Rate Arbitrage","url":"https://ilyakasterinbn-maker.github.io/funding/init-usdt/","description":"Live INITUSDT funding rate comparison.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does INITUSDT funding rate arbitrage work?","acceptedAnswer":{"@type":"Answer","text":"Open an equal-notional short on the exchange with the higher positive funding rate (e.g., OKX) and long on the exchange with the lower rate (Bybit). Price moves offset while you collect the net 8h spread."}},{"@type":"Question","name":"What is the typical breakeven time for INIT carry trades?","acceptedAnswer":{"@type":"Answer","text":"With 2× leverage per leg and standard taker fees (10.5 bps combined per leg round-trip), a 3.77 bps 8h spread breaks even in approximately 1.9 days."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="active">Funding Scanner</a><a href="/liquidation-calculator/" class="">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/funding-scanner/">Funding Scanner</a> / INITUSDT</div>
+        <section class="hero"><h1>INIT (INIT) Funding Rate &amp; Carry Arbitrage</h1><p>Compare live INITUSDT 8-hour funding rates on Bybit v5 and OKX v5 and estimate net carry APR after exchange fees.</p></section>
+        <section id="funding-tool" data-sym="INIT" class="section">
+    <div class="tool-layout">
+      <div class="card">
+        <h3>Delta-Neutral Arb Sizer</h3>
+        <div class="row-2">
+          <div class="field"><label for="arb-cap">Total Capital (USDT)</label><input id="arb-cap" type="number" value="10000" step="100"></div>
+          <div class="field"><label for="arb-lev">Leverage per Leg</label><input id="arb-lev" type="number" value="2" min="1" max="10" step="1"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="arb-bybit">Bybit 8h Rate (%)</label><input id="arb-bybit" type="number" step="0.0001" value="-0.0686"></div>
+          <div class="field"><label for="arb-okx">OKX 8h Rate (%)</label><input id="arb-okx" type="number" step="0.0001" value="-0.0309"></div>
+        </div>
+        <p class="muted" style="font-size:12.5px">Capital splits 50/50 between Bybit and OKX. Fees use taker rates (5.5 bps Bybit + 5.0 bps OKX each way).</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="kpi"><div class="label">Annualized Carry APR</div><div id="arb-apr" class="val pos">—</div><div id="arb-spread" class="sub">—</div></div>
+        <div class="kpi"><div class="label">Recommended Legs</div><div id="arb-legs" class="val" style="font-size:17px">—</div><div class="sub">Daily carry: <span id="arb-daily">—</span></div></div>
+        <div class="kpi"><div class="label">Round-Trip Fees</div><div id="arb-fee" class="val">—</div><div class="sub">Breakeven: <span id="arb-be">—</span></div></div>
+        <div class="kpi"><div class="label">Est. 30-Day Net Profit</div><div id="arb-30d" class="val">—</div><div class="sub">Assuming constant spread</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>Live Top-30 Bybit vs OKX Funding Spreads</h3>
+      <p class="muted">Sorted by absolute 8h funding rate across liquid USDT perpetuals (&gt;$2M 24h turnover).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Symbol</th><th class="num">Price</th><th class="num">Bybit 8h</th><th class="num">Bybit APR</th><th class="num">OKX 8h</th><th class="num">Spread</th><th class="num">24h Vol</th><th class="num">Carry Bias</th></tr></thead>
+          <tbody id="funding-body"><tr><td colspan="8" class="muted">Loading live Bybit v5 &amp; OKX v5 funding rates…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+        <section class="cta-band">
+    <div>
+      <h3>Execute INIT Carry Legs</h3>
+      <p>Compare maker/taker execution fees on Bybit and OKX before placing delta-neutral INIT orders.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+    </div>
+  </section>
+        <section class="section faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <details><summary>How does INITUSDT funding rate arbitrage work?</summary><p>Open an equal-notional short on the exchange with the higher positive funding rate (e.g., OKX) and long on the exchange with the lower rate (Bybit). Price moves offset while you collect the net 8h spread.</p></details>
+    <details><summary>What is the typical breakeven time for INIT carry trades?</summary><p>With 2× leverage per leg and standard taker fees (10.5 bps combined per leg round-trip), a 3.77 bps 8h spread breaks even in approximately 1.9 days.</p></details>
+  </section>
+        <section class="section"><div class="pill-grid"><a class="pill-link" href="/calc/init-liquidation-calculator/">INIT Liquidation Calc →</a><a class="pill-link" href="/funding/btc-usdt/">BTC Funding</a><a class="pill-link" href="/funding/eth-usdt/">ETH Funding</a><a class="pill-link" href="/funding/sol-usdt/">SOL Funding</a><a class="pill-link" href="/funding/xrp-usdt/">XRP Funding</a><a class="pill-link" href="/funding/doge-usdt/">DOGE Funding</a><a class="pill-link" href="/funding/sui-usdt/">SUI Funding</a></div></section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/assets/tools.js"></script>
+</body>
+</html>
