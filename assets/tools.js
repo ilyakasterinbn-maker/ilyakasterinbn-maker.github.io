@@ -622,6 +622,93 @@ function initSwapBridge() {
   requestQuote();
 }
 
+function initBridgeFeeComparator() {
+  const root = $('bridge-comp-tool');
+  if (!root) return;
+  let chains;
+  try { chains = JSON.parse(root.dataset.chains || '{}'); } catch { return; }
+  const apiUrl = root.dataset.relayApi || 'https://api.relay.link/quote/v2';
+  const feeRecipient = root.dataset.feeRecipient || '';
+  const feeBps = Number(root.dataset.feeBps || 30);
+  const PLACEHOLDER_USER = '0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0';
+  const amtInput = $('comp-usd');
+  const tbody = $('comp-body');
+  if (!tbody) return;
+
+  const routes = [
+    { slug: 'base-usdc-to-arbitrum-usdc', label: 'Base USDC → Arbitrum USDC', fromChain: 8453, fromTok: 'USDC', toChain: 42161, toTok: 'USDC' },
+    { slug: 'polygon-usdc-to-arbitrum-usdc', label: 'Polygon USDC → Arbitrum USDC', fromChain: 137, fromTok: 'USDC', toChain: 42161, toTok: 'USDC' },
+    { slug: 'optimism-usdc-to-arbitrum-usdc', label: 'Optimism USDC → Arbitrum USDC', fromChain: 10, fromTok: 'USDC', toChain: 42161, toTok: 'USDC' },
+    { slug: 'ethereum-usdc-to-arbitrum-usdc', label: 'Ethereum USDC → Arbitrum USDC', fromChain: 1, fromTok: 'USDC', toChain: 42161, toTok: 'USDC' },
+    { slug: 'base-usdc-to-hyperevm-hype', label: 'Base USDC → HyperEVM HYPE', fromChain: 8453, fromTok: 'USDC', toChain: 999, toTok: 'HYPE' },
+    { slug: 'arbitrum-usdc-to-base-usdc', label: 'Arbitrum USDC → Base USDC', fromChain: 42161, fromTok: 'USDC', toChain: 8453, toTok: 'USDC' },
+  ];
+
+  let runSeq = 0;
+  const runCompare = async () => {
+    const seq = ++runSeq;
+    const usdVal = Number(amtInput?.value) || 500;
+    if (!Number.isFinite(usdVal) || usdVal <= 0) return;
+    const atomic = toAtomic(String(usdVal), 6);
+    if (!atomic) return;
+    tbody.innerHTML = routes.map((r) => `<tr><td>${r.label}</td><td colspan="6" class="muted">Fetching live Relay v2 quote…</td></tr>`).join('');
+
+    const results = await Promise.all(routes.map(async (r) => {
+      try {
+        const fc = chains[r.fromChain]?.tokens?.[r.fromTok];
+        const tc = chains[r.toChain]?.tokens?.[r.toTok];
+        if (!fc || !tc) return { r, err: 'Unsupported token' };
+        const q = await fetchRelayQuote({
+          apiUrl,
+          user: PLACEHOLDER_USER,
+          originChainId: r.fromChain,
+          destinationChainId: r.toChain,
+          originCurrency: fc.address,
+          destinationCurrency: tc.address,
+          amountAtomic: atomic,
+          feeRecipient,
+          feeBps,
+        });
+        const inUsd = Number(q?.details?.currencyIn?.amountUsd || usdVal);
+        const outUsd = Number(q?.details?.currencyOut?.amountUsd || 0);
+        const outFmt = Number(q?.details?.currencyOut?.amountFormatted || 0);
+        const gasRelayer = Number(q?.fees?.gas?.amountUsd || 0) + Number(q?.fees?.relayer?.amountUsd || 0);
+        const appFeeUsd = Number(q?.fees?.app?.amountUsd || 0);
+        const totalCostUsd = Math.max(0, inUsd - outUsd);
+        const totalCostPct = inUsd > 0 ? (totalCostUsd / inUsd) * 100 : 0;
+        const eta = Number(q?.details?.timeEstimate || 0);
+        return { r, outFmt, outSym: r.toTok, outUsd, gasRelayer, appFeeUsd, totalCostUsd, totalCostPct, eta };
+      } catch (e) {
+        return { r, err: e.message || 'Quote unavailable' };
+      }
+    }));
+
+    if (seq !== runSeq) return;
+    tbody.innerHTML = results.map((res) => {
+      if (res.err) {
+        return `<tr><td><strong>${res.r.label}</strong></td><td colspan="5" class="muted">${res.err}</td><td class="num"><a href="/swap/${res.r.slug}/">Open →</a></td></tr>`;
+      }
+      return `<tr>
+        <td><strong>${res.r.label}</strong></td>
+        <td class="num">${res.outFmt.toFixed(res.outSym === 'HYPE' ? 4 : 2)} ${res.outSym}</td>
+        <td class="num">$${res.gasRelayer.toFixed(3)}</td>
+        <td class="num warn">$${res.appFeeUsd.toFixed(2)}</td>
+        <td class="num">$${res.totalCostUsd.toFixed(2)} (${res.totalCostPct.toFixed(2)}%)</td>
+        <td class="num pos">~${Math.max(1, Math.round(res.eta))}s</td>
+        <td class="num"><a href="/swap/${res.r.slug}/"><strong>Bridge Now →</strong></a></td>
+      </tr>`;
+    }).join('');
+    setTxt('feed-status', 'LIVE: Relay v2');
+  };
+
+  let timer;
+  amtInput?.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(runCompare, 450);
+  });
+  runCompare();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initTickerStrip();
   initLiquidationCalc();
@@ -629,4 +716,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initClmmCalc();
   initPositionSizer();
   initSwapBridge();
+  initBridgeFeeComparator();
 });

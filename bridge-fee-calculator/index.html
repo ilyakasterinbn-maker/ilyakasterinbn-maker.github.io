@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Cross-Chain Bridge Fee Calculator (Base, Arbitrum, HyperEVM, Polygon) | PerpLab</title>
+  <meta name="description" content="Compare live Relay v2 bridge fees, gas costs, total slippage %, and ETA side by side across Base, Arbitrum, Ethereum, Optimism, Polygon, and HyperEVM.">
+  <meta name="google-site-verification" content="2k4SQpjT8ufIPgMkhKOYFGorrfJyZKkWMVlV5s2sOhA">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/bridge-fee-calculator/">
+  <meta property="og:title" content="Live Cross-Chain Bridge Fee Calculator (Base, Arbitrum, HyperEVM, Polygon) | PerpLab">
+  <meta property="og:description" content="Compare live Relay v2 bridge fees, gas costs, total slippage %, and ETA side by side across Base, Arbitrum, Ethereum, Optimism, Polygon, and HyperEVM.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/bridge-fee-calculator/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PerpLab Bridge Fee Calculator","url":"https://ilyakasterinbn-maker.github.io/bridge-fee-calculator/","description":"Live side-by-side cross-chain bridge fee comparator.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the bridge fee calculator estimate total cost?","acceptedAnswer":{"@type":"Answer","text":"Every row calls Relay Protocol v2 live for your exact USD size and reports actual gas + relayer cost, PerpLab’s disclosed 0.30% routing fee, total effective slippage/cost, and estimated settlement speed."}},{"@type":"Question","name":"Which chain is cheapest to bridge into Hyperliquid (Arbitrum USDC)?","acceptedAnswer":{"@type":"Answer","text":"L2-to-L2 routes like Base → Arbitrum, Polygon → Arbitrum, and Optimism → Arbitrum typically incur only a few cents of gas and relayer cost with ~1 second settlement."}},{"@type":"Question","name":"Can I bridge directly to HyperEVM native HYPE?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select Base USDC → HyperEVM HYPE or open any HyperEVM route to move funds directly to chainId 999 in a single wallet transaction."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/hyperliquid-funding-scanner/" class="">Hyperliquid Arb</a><a href="/liquidation-calculator/" class="">Liquidation</a><a href="/clmm-impermanent-loss/" class="">CLMM IL</a><a href="/position-sizer/" class="">Sizer</a><a href="/swap/" class="active">Bridge & Swap</a><a href="/guides/" class="">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<section class="hero"><h1>Live Cross-Chain Bridge Fee Calculator</h1><p>Compare real-time gas, relayer, and routing costs side by side across Base, Arbitrum, Optimism, Ethereum, Polygon, and HyperEVM before moving perpetual margin.</p></section>
+      <section id="bridge-comp-tool" class="section"
+        data-chains='{&quot;1&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Ethereum&quot;,&quot;slug&quot;:&quot;ethereum&quot;,&quot;explorer&quot;:&quot;https://etherscan.io/tx/&quot;,&quot;tokens&quot;:{&quot;USDC&quot;:{&quot;symbol&quot;:&quot;USDC&quot;,&quot;address&quot;:&quot;0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&quot;,&quot;decimals&quot;:6},&quot;USDT&quot;:{&quot;symbol&quot;:&quot;USDT&quot;,&quot;address&quot;:&quot;0xdAC17F958D2ee523a2206206994597C13D831ec7&quot;,&quot;decimals&quot;:6},&quot;ETH&quot;:{&quot;symbol&quot;:&quot;ETH&quot;,&quot;address&quot;:&quot;0x0000000000000000000000000000000000000000&quot;,&quot;decimals&quot;:18}}},&quot;10&quot;:{&quot;id&quot;:10,&quot;name&quot;:&quot;Optimism&quot;,&quot;slug&quot;:&quot;optimism&quot;,&quot;explorer&quot;:&quot;https://optimistic.etherscan.io/tx/&quot;,&quot;tokens&quot;:{&quot;USDC&quot;:{&quot;symbol&quot;:&quot;USDC&quot;,&quot;address&quot;:&quot;0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85&quot;,&quot;decimals&quot;:6},&quot;ETH&quot;:{&quot;symbol&quot;:&quot;ETH&quot;,&quot;address&quot;:&quot;0x0000000000000000000000000000000000000000&quot;,&quot;decimals&quot;:18}}},&quot;137&quot;:{&quot;id&quot;:137,&quot;name&quot;:&quot;Polygon&quot;,&quot;slug&quot;:&quot;polygon&quot;,&quot;explorer&quot;:&quot;https://polygonscan.com/tx/&quot;,&quot;tokens&quot;:{&quot;USDC&quot;:{&quot;symbol&quot;:&quot;USDC&quot;,&quot;address&quot;:&quot;0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359&quot;,&quot;decimals&quot;:6},&quot;POL&quot;:{&quot;symbol&quot;:&quot;POL&quot;,&quot;address&quot;:&quot;0x0000000000000000000000000000000000000000&quot;,&quot;decimals&quot;:18}}},&quot;999&quot;:{&quot;id&quot;:999,&quot;name&quot;:&quot;HyperEVM&quot;,&quot;slug&quot;:&quot;hyperevm&quot;,&quot;explorer&quot;:&quot;https://hyperevmscan.io/tx/&quot;,&quot;tokens&quot;:{&quot;HYPE&quot;:{&quot;symbol&quot;:&quot;HYPE&quot;,&quot;address&quot;:&quot;0x0000000000000000000000000000000000000000&quot;,&quot;decimals&quot;:18}}},&quot;8453&quot;:{&quot;id&quot;:8453,&quot;name&quot;:&quot;Base&quot;,&quot;slug&quot;:&quot;base&quot;,&quot;explorer&quot;:&quot;https://basescan.org/tx/&quot;,&quot;tokens&quot;:{&quot;USDC&quot;:{&quot;symbol&quot;:&quot;USDC&quot;,&quot;address&quot;:&quot;0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&quot;,&quot;decimals&quot;:6},&quot;ETH&quot;:{&quot;symbol&quot;:&quot;ETH&quot;,&quot;address&quot;:&quot;0x0000000000000000000000000000000000000000&quot;,&quot;decimals&quot;:18},&quot;WETH&quot;:{&quot;symbol&quot;:&quot;WETH&quot;,&quot;address&quot;:&quot;0x4200000000000000000000000000000000000006&quot;,&quot;decimals&quot;:18}}},&quot;42161&quot;:{&quot;id&quot;:42161,&quot;name&quot;:&quot;Arbitrum&quot;,&quot;slug&quot;:&quot;arbitrum&quot;,&quot;explorer&quot;:&quot;https://arbiscan.io/tx/&quot;,&quot;tokens&quot;:{&quot;USDC&quot;:{&quot;symbol&quot;:&quot;USDC&quot;,&quot;address&quot;:&quot;0xaf88d065e77c8cC2239327C5EDb3A432268e5831&quot;,&quot;decimals&quot;:6},&quot;ETH&quot;:{&quot;symbol&quot;:&quot;ETH&quot;,&quot;address&quot;:&quot;0x0000000000000000000000000000000000000000&quot;,&quot;decimals&quot;:18},&quot;WETH&quot;:{&quot;symbol&quot;:&quot;WETH&quot;,&quot;address&quot;:&quot;0x82aF49447D8a07e3bd95BD0d56f35241523fBab1&quot;,&quot;decimals&quot;:18}}}}'
+        data-relay-api="https://api.relay.link/quote/v2"
+        data-fee-recipient="0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0"
+        data-fee-bps="30">
+        <div class="card">
+          <div class="row-2" style="align-items:end;margin-bottom:14px">
+            <div class="field" style="margin-bottom:0"><label for="comp-usd">Bridge Amount (USDC)</label><input id="comp-usd" type="number" min="1" step="50" value="500"></div>
+            <div class="muted" style="font-size:13px">Live quotes from <code>Relay Protocol v2</code> · transparent 0.30% routing fee included in Total Cost.</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Route</th><th class="num">Est. Output</th><th class="num">Gas + Relayer</th><th class="num">UI Fee (0.30%)</th><th class="num">Total Cost</th><th class="num">ETA</th><th class="num">Action</th></tr></thead>
+              <tbody id="comp-body"><tr><td colspan="7" class="muted">Loading live cross-chain quotes…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <h2 class="section-title">All Direct Bridge &amp; Swap Routes (18)</h2>
+        <div class="pill-grid"><a class="pill-link" href="/swap/base-usdc-to-arbitrum-usdc/">Bridge Base USDC to Arbitrum USDC</a><a class="pill-link" href="/swap/ethereum-usdc-to-arbitrum-usdc/">Bridge Ethereum USDC to Arbitrum USDC</a><a class="pill-link" href="/swap/optimism-usdc-to-arbitrum-usdc/">Bridge Optimism USDC to Arbitrum USDC</a><a class="pill-link" href="/swap/arbitrum-usdc-to-base-usdc/">Bridge Arbitrum USDC to Base USDC</a><a class="pill-link" href="/swap/base-eth-to-arbitrum-usdc/">Swap Base ETH to Arbitrum USDC</a><a class="pill-link" href="/swap/arbitrum-eth-to-arbitrum-usdc/">Swap Arbitrum ETH to USDC</a><a class="pill-link" href="/swap/base-eth-to-base-usdc/">Swap Base ETH to USDC</a><a class="pill-link" href="/swap/base-usdc-to-base-eth/">Swap Base USDC to ETH</a><a class="pill-link" href="/swap/ethereum-usdt-to-arbitrum-usdc/">Swap Ethereum USDT to Arbitrum USDC</a><a class="pill-link" href="/swap/ethereum-eth-to-base-usdc/">Swap Ethereum ETH to Base USDC</a><a class="pill-link" href="/swap/base-usdc-to-hyperevm-hype/">Bridge Base USDC to HyperEVM HYPE</a><a class="pill-link" href="/swap/arbitrum-usdc-to-hyperevm-hype/">Bridge Arbitrum USDC to HyperEVM HYPE</a><a class="pill-link" href="/swap/ethereum-usdc-to-hyperevm-hype/">Bridge Ethereum USDC to HyperEVM HYPE</a><a class="pill-link" href="/swap/base-eth-to-hyperevm-hype/">Swap Base ETH to HyperEVM HYPE</a><a class="pill-link" href="/swap/arbitrum-eth-to-hyperevm-hype/">Swap Arbitrum ETH to HyperEVM HYPE</a><a class="pill-link" href="/swap/hyperevm-hype-to-arbitrum-usdc/">Bridge HyperEVM HYPE to Arbitrum USDC</a><a class="pill-link" href="/swap/polygon-usdc-to-arbitrum-usdc/">Bridge Polygon USDC to Arbitrum USDC</a><a class="pill-link" href="/swap/polygon-usdc-to-base-usdc/">Bridge Polygon USDC to Base USDC</a></div>
+      </section>
+      <section class="section faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <details><summary>How does the bridge fee calculator estimate total cost?</summary><p>Every row calls Relay Protocol v2 live for your exact USD size and reports actual gas + relayer cost, PerpLab’s disclosed 0.30% routing fee, total effective slippage/cost, and estimated settlement speed.</p></details>
+    <details><summary>Which chain is cheapest to bridge into Hyperliquid (Arbitrum USDC)?</summary><p>L2-to-L2 routes like Base → Arbitrum, Polygon → Arbitrum, and Optimism → Arbitrum typically incur only a few cents of gas and relayer cost with ~1 second settlement.</p></details>
+    <details><summary>Can I bridge directly to HyperEVM native HYPE?</summary><p>Yes. Select Base USDC → HyperEVM HYPE or open any HyperEVM route to move funds directly to chainId 999 in a single wallet transaction.</p></details>
+  </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5, OKX v5, Hyperliquid &amp; Relay Protocol v2 APIs. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/hyperliquid-funding-scanner/">Hyperliquid Arb</a> · <a href="/liquidation-calculator/">Liquidation Calc</a> · <a href="/clmm-impermanent-loss/">CLMM IL</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/swap/">Bridge &amp; Swap</a> · <a href="/bridge-fee-calculator/">Bridge Fees</a> · <a href="/guides/">Guides</a> · <a href="https://github.com/ilyakasterinbn-maker/perp-funding-cli" target="_blank" rel="noopener noreferrer">CLI</a> · <a href="https://github.com/ilyakasterinbn-maker/hyperliquid-funding-alerts" target="_blank" rel="noopener noreferrer">Alerts Bot</a> · <a href="/sitemap.xml">Sitemap</a></p>
+      <p class="support-strip">Support / Sponsorship (USDC): Base/EVM <code>0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0</code> · Solana <code>8K6XfMGqYu4URjbsLBrhXjDn3c1mNW3itzXnjk3FcEHG</code></p>
+    </div>
+  </footer>
+  <script type="module" src="/assets/tools.js"></script>
+</body>
+</html>
