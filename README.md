@@ -24,7 +24,7 @@ Live, zero-dependency quantitative calculators and cross-chain margin bridge for
 - 35 coin-specific perpetual liquidation & fee calculators (including 15 dynamically tracked trending altcoin perpetuals).
 - 35 live funding-rate carry arbitrage pages.
 - 12 concentrated liquidity pool simulators.
-- 8 evergreen quantitative guides.
+- 12 evergreen quantitative guides.
 
 All calculations execute client-side using direct public CORS APIs. Not financial advice.
 

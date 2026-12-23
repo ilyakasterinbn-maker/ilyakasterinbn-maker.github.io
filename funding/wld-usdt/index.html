@@ -12,6 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/funding/wld-usdt/">
   <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="PerpLab Guides &amp; Updates" href="/feed.xml">
   <link rel="stylesheet" href="/assets/app.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WLD Funding Rate Arbitrage","url":"https://ilyakasterinbn-maker.github.io/funding/wld-usdt/","description":"Live WLDUSDT funding rate comparison.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does WLDUSDT funding rate arbitrage work?","acceptedAnswer":{"@type":"Answer","text":"Open an equal-notional short on the exchange with the higher positive funding rate (e.g., OKX) and long on the exchange with the lower rate (Bybit). Price moves offset while you collect the net 8h spread."}},{"@type":"Question","name":"What is the typical breakeven time for WLD carry trades?","acceptedAnswer":{"@type":"Answer","text":"With 2× leverage per leg and standard taker fees (10.5 bps combined per leg round-trip), a 3.65 bps 8h spread breaks even in approximately 1.9 days."}}]}</script>
@@ -36,7 +37,7 @@
           <div class="field"><label for="arb-lev">Leverage per Leg</label><input id="arb-lev" type="number" value="2" min="1" max="10" step="1"></div>
         </div>
         <div class="row-2">
-          <div class="field"><label for="arb-bybit">Bybit 8h Rate (%)</label><input id="arb-bybit" type="number" step="0.0001" value="-0.0664"></div>
+          <div class="field"><label for="arb-bybit">Bybit 8h Rate (%)</label><input id="arb-bybit" type="number" step="0.0001" value="-0.0663"></div>
           <div class="field"><label for="arb-okx">OKX 8h Rate (%)</label><input id="arb-okx" type="number" step="0.0001" value="-0.0299"></div>
         </div>
         <p class="muted" style="font-size:12.5px">Capital splits 50/50 between Bybit and OKX. Fees use taker rates (5.5 bps Bybit + 5.0 bps OKX each way).</p>

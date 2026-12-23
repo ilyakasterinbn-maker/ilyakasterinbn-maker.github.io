@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MEMEUSDT Live Funding Rate &amp; Arbitrage Calculator | PerpLab</title>
-  <meta name="description" content="Live MEME perpetual funding rate on Bybit vs OKX with annualized carry APR, delta-neutral sizing, and round-trip fee breakeven.">
+  <title>SNDKUSDT Live Funding Rate &amp; Arbitrage Calculator | PerpLab</title>
+  <meta name="description" content="Live SNDK perpetual funding rate on Bybit vs OKX with annualized carry APR, delta-neutral sizing, and round-trip fee breakeven.">
   <meta name="google-site-verification" content="2k4SQpjT8ufIPgMkhKOYFGorrfJyZKkWMVlV5s2sOhA">
-  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/funding/meme-usdt/">
-  <meta property="og:title" content="MEMEUSDT Live Funding Rate &amp; Arbitrage Calculator | PerpLab">
-  <meta property="og:description" content="Live MEME perpetual funding rate on Bybit vs OKX with annualized carry APR, delta-neutral sizing, and round-trip fee breakeven.">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/funding/sndk-usdt/">
+  <meta property="og:title" content="SNDKUSDT Live Funding Rate &amp; Arbitrage Calculator | PerpLab">
+  <meta property="og:description" content="Live SNDK perpetual funding rate on Bybit vs OKX with annualized carry APR, delta-neutral sizing, and round-trip fee breakeven.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/funding/meme-usdt/">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/funding/sndk-usdt/">
   <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="PerpLab Guides &amp; Updates" href="/feed.xml">
   <link rel="stylesheet" href="/assets/app.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MEME Funding Rate Arbitrage","url":"https://ilyakasterinbn-maker.github.io/funding/meme-usdt/","description":"Live MEMEUSDT funding rate comparison.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does MEMEUSDT funding rate arbitrage work?","acceptedAnswer":{"@type":"Answer","text":"Open an equal-notional short on the exchange with the higher positive funding rate (e.g., OKX) and long on the exchange with the lower rate (Bybit). Price moves offset while you collect the net 8h spread."}},{"@type":"Question","name":"What is the typical breakeven time for MEME carry trades?","acceptedAnswer":{"@type":"Answer","text":"With 2× leverage per leg and standard taker fees (10.5 bps combined per leg round-trip), a 20.86 bps 8h spread breaks even in approximately 0.3 days."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SNDK Funding Rate Arbitrage","url":"https://ilyakasterinbn-maker.github.io/funding/sndk-usdt/","description":"Live SNDKUSDT funding rate comparison.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does SNDKUSDT funding rate arbitrage work?","acceptedAnswer":{"@type":"Answer","text":"Open an equal-notional short on the exchange with the higher positive funding rate (e.g., Bybit) and long on the exchange with the lower rate (OKX). Price moves offset while you collect the net 8h spread."}},{"@type":"Question","name":"What is the typical breakeven time for SNDK carry trades?","acceptedAnswer":{"@type":"Answer","text":"With 2× leverage per leg and standard taker fees (10.5 bps combined per leg round-trip), a 1.34 bps 8h spread breaks even in approximately 5.2 days."}}]}</script>
 </head>
 <body>
   <header class="topbar">
@@ -25,9 +26,9 @@
     </div>
   </header>
   <main class="container">
-<div class="breadcrumbs"><a href="/">Home</a> / <a href="/funding-scanner/">Funding Scanner</a> / MEMEUSDT</div>
-        <section class="hero"><h1>MEME (MEME) Funding Rate &amp; Carry Arbitrage</h1><p>Compare live MEMEUSDT 8-hour funding rates on Bybit v5 and OKX v5 and estimate net carry APR after exchange fees.</p></section>
-        <section id="funding-tool" data-sym="MEME" data-funding-syms="" class="section">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/funding-scanner/">Funding Scanner</a> / SNDKUSDT</div>
+        <section class="hero"><h1>SNDK (SNDK) Funding Rate &amp; Carry Arbitrage</h1><p>Compare live SNDKUSDT 8-hour funding rates on Bybit v5 and OKX v5 and estimate net carry APR after exchange fees.</p></section>
+        <section id="funding-tool" data-sym="SNDK" data-funding-syms="" class="section">
     <div class="tool-layout">
       <div class="card">
         <h3>Delta-Neutral Arb Sizer</h3>
@@ -36,8 +37,8 @@
           <div class="field"><label for="arb-lev">Leverage per Leg</label><input id="arb-lev" type="number" value="2" min="1" max="10" step="1"></div>
         </div>
         <div class="row-2">
-          <div class="field"><label for="arb-bybit">Bybit 8h Rate (%)</label><input id="arb-bybit" type="number" step="0.0001" value="-0.3793"></div>
-          <div class="field"><label for="arb-okx">OKX 8h Rate (%)</label><input id="arb-okx" type="number" step="0.0001" value="-0.1707"></div>
+          <div class="field"><label for="arb-bybit">Bybit 8h Rate (%)</label><input id="arb-bybit" type="number" step="0.0001" value="0.0244"></div>
+          <div class="field"><label for="arb-okx">OKX 8h Rate (%)</label><input id="arb-okx" type="number" step="0.0001" value="0.0110"></div>
         </div>
         <p class="muted" style="font-size:12.5px">Capital splits 50/50 between Bybit and OKX. Fees use taker rates (5.5 bps Bybit + 5.0 bps OKX each way).</p>
       </div>
@@ -61,8 +62,8 @@
   </section>
         <section class="cta-band">
     <div>
-      <h3>Execute MEME Carry Legs</h3>
-      <p>Compare maker/taker execution fees on Bybit and OKX before placing delta-neutral MEME orders.</p>
+      <h3>Execute SNDK Carry Legs</h3>
+      <p>Compare maker/taker execution fees on Bybit and OKX before placing delta-neutral SNDK orders.</p>
     </div>
     <div class="cta-actions">
       <a class="btn btn-green" href="/swap/base-usdc-to-arbitrum-usdc/">Bridge USDC Now</a>
@@ -73,10 +74,10 @@
   </section>
         <section class="section faq">
     <h2 class="section-title">Frequently Asked Questions</h2>
-    <details><summary>How does MEMEUSDT funding rate arbitrage work?</summary><p>Open an equal-notional short on the exchange with the higher positive funding rate (e.g., OKX) and long on the exchange with the lower rate (Bybit). Price moves offset while you collect the net 8h spread.</p></details>
-    <details><summary>What is the typical breakeven time for MEME carry trades?</summary><p>With 2× leverage per leg and standard taker fees (10.5 bps combined per leg round-trip), a 20.86 bps 8h spread breaks even in approximately 0.3 days.</p></details>
+    <details><summary>How does SNDKUSDT funding rate arbitrage work?</summary><p>Open an equal-notional short on the exchange with the higher positive funding rate (e.g., Bybit) and long on the exchange with the lower rate (OKX). Price moves offset while you collect the net 8h spread.</p></details>
+    <details><summary>What is the typical breakeven time for SNDK carry trades?</summary><p>With 2× leverage per leg and standard taker fees (10.5 bps combined per leg round-trip), a 1.34 bps 8h spread breaks even in approximately 5.2 days.</p></details>
   </section>
-        <section class="section"><div class="pill-grid"><a class="pill-link" href="/calc/meme-liquidation-calculator/">MEME Liquidation Calc →</a><a class="pill-link" href="/funding/btc-usdt/">BTC Funding</a><a class="pill-link" href="/funding/eth-usdt/">ETH Funding</a><a class="pill-link" href="/funding/sol-usdt/">SOL Funding</a><a class="pill-link" href="/funding/xrp-usdt/">XRP Funding</a><a class="pill-link" href="/funding/doge-usdt/">DOGE Funding</a><a class="pill-link" href="/funding/sui-usdt/">SUI Funding</a></div></section>
+        <section class="section"><div class="pill-grid"><a class="pill-link" href="/calc/sndk-liquidation-calculator/">SNDK Liquidation Calc →</a><a class="pill-link" href="/funding/btc-usdt/">BTC Funding</a><a class="pill-link" href="/funding/eth-usdt/">ETH Funding</a><a class="pill-link" href="/funding/sol-usdt/">SOL Funding</a><a class="pill-link" href="/funding/xrp-usdt/">XRP Funding</a><a class="pill-link" href="/funding/doge-usdt/">DOGE Funding</a><a class="pill-link" href="/funding/sui-usdt/">SUI Funding</a></div></section>
   </main>
   <footer class="footer">
     <div class="container">

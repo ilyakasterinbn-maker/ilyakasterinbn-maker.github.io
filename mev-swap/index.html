@@ -12,6 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/mev-swap/">
   <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="PerpLab Guides &amp; Updates" href="/feed.xml">
   <link rel="stylesheet" href="/assets/app.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PerpLab MEV-Protected Swap","url":"https://ilyakasterinbn-maker.github.io/mev-swap/","description":"CoW Protocol MEV-protected swap interface.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does CoW Protocol protect against MEV and sandwich attacks?","acceptedAnswer":{"@type":"Answer","text":"Orders are signed off-chain via EIP-712 and matched in batch auctions by competing solvers, shielding trades from frontrunning, sandwich attacks, and failed-tx gas costs."}},{"@type":"Question","name":"Which chains are supported?","acceptedAnswer":{"@type":"Answer","text":"Base, Arbitrum One, and Ethereum Mainnet directly via the official public CoW Protocol API (`api.cow.fi`)."}},{"@type":"Question","name":"What fee applies?","acceptedAnswer":{"@type":"Answer","text":"Each quote discloses the batch-auction network fee (paid in sell token) and PerpLab’s 0.30% (30 bps) CoW partnerFee in appData."}}]}</script>

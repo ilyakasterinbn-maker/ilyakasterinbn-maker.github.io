@@ -1,0 +1,31 @@
+# PerpLab
+
+> Live, zero-backend quantitative calculators for crypto perpetual futures, 3-venue funding-rate arbitrage (Hyperliquid 1h normalized to 8h, Bybit v5, OKX v5), 8-chain EVM wallet/gas scanning, MEV-protected CoW Protocol swaps, and 9-chain Relay Protocol v2 bridging (incl. HyperEVM & Solana).
+
+## Flagship Web Tools
+- [Hyperliquid vs Bybit vs OKX Funding Arbitrage Scanner](https://ilyakasterinbn-maker.github.io/hyperliquid-funding-scanner/): Normalizes Hyperliquid 1h funding to 8h against Bybit v5 and OKX v5 with VIP-0 fee breakeven days.
+- [9-Chain Cross-Chain Bridge & Solana Swap](https://ilyakasterinbn-maker.github.io/swap/): Non-custodial Relay v2 routes across Base, Arbitrum, Ethereum, Optimism, Polygon, HyperEVM, BNB Chain, Avalanche, and Solana (disclosed 0.30% routing fee).
+- [Live Bridge Fee Calculator](https://ilyakasterinbn-maker.github.io/bridge-fee-calculator/): Side-by-side gas, relayer, routing fee, and ETA comparison across 8 flagship routes.
+- [8-Chain EVM Wallet & Low-Gas Scanner](https://ilyakasterinbn-maker.github.io/wallet-scanner/): Read-only PublicNode/Hyperliquid RPC scan for native gas and idle USDC.
+- [Instant Gas Refueler](https://ilyakasterinbn-maker.github.io/gas-refuel/): 1-click native gas top-ups (ETH, HYPE, POL, BNB, AVAX, SOL).
+- [MEV-Protected Swap (CoW Protocol)](https://ilyakasterinbn-maker.github.io/mev-swap/): Gasless EIP-712 batch-auction swaps on Base, Arbitrum, and Ethereum (disclosed 0.30% partnerFee).
+- [Perpetual Liquidation & Fee Calculator](https://ilyakasterinbn-maker.github.io/liquidation-calculator/): Exact isolated/cross liquidation math for 35 pairs.
+- [CLMM Impermanent Loss Simulator](https://ilyakasterinbn-maker.github.io/clmm-impermanent-loss/): Uniswap v3 / Raydium virtual liquidity math for 12 pools.
+- [Position Sizer, Kelly & Monte Carlo](https://ilyakasterinbn-maker.github.io/position-sizer/): 400-path compounded drawdown simulator.
+
+## Guides
+- [Bybit vs OKX Perpetual Fees (2026): Real Cost Breakdown](https://ilyakasterinbn-maker.github.io/guides/bybit-vs-okx-perp-fees/): Compare maker, taker, and funding mechanics on Bybit and OKX USDT perpetual futures across leverage tiers.
+- [Funding Rate Arbitrage Math: APR, Fees & Breakeven Days](https://ilyakasterinbn-maker.github.io/guides/funding-rate-arbitrage-math/): Exact delta-neutral cash-and-carry formulas for Bybit vs OKX funding-rate arbitrage with real fee breakevens.
+- [Isolated vs Cross Margin Liquidation Formulas Explained](https://ilyakasterinbn-maker.github.io/guides/isolated-vs-cross-liquidation-formula/): Derive the exact perpetual liquidation price including maintenance margin rate (MMR) and opening fees.
+- [Concentrated Liquidity (CLMM) Math: Uniswap v3 & Raydium](https://ilyakasterinbn-maker.github.io/guides/concentrated-liquidity-math/): How tick bounds [Pa, Pb] multiply capital efficiency and amplify impermanent loss versus full-range AMMs.
+- [Kelly Criterion & Fractional Sizing for Crypto Perpetuals](https://ilyakasterinbn-maker.github.io/guides/kelly-criterion-crypto-perps/): Why full Kelly blows up accounts under fat-tailed crypto returns, and how Half/Quarter Kelly protects drawdown.
+- [The Hidden Cost of Taker Fees at 10×–50× Leverage](https://ilyakasterinbn-maker.github.io/guides/hidden-cost-taker-fees/): Quantifying fee drag on win rate, breakeven price, and strategy expectancy across frequent perp trades.
+- [Delta-Neutral Carry Strategy Checklist (2026)](https://ilyakasterinbn-maker.github.io/guides/delta-neutral-carry-checklist/): Operational checklist before entering cross-exchange funding-rate carry positions on Bybit and OKX.
+- [Managing Tail Risk & Volatility Spikes in Memecoin Perps](https://ilyakasterinbn-maker.github.io/guides/memecoin-perp-tail-risk/): How higher MMR, sudden funding swings, and correlation spikes impact PEPE, WIF, and mid-cap perpetual sizing.
+- [How to Bridge USDC from Base, Polygon, or Ethereum to Hyperliquid (2026)](https://ilyakasterinbn-maker.github.io/guides/how-to-bridge-usdc-to-hyperliquid/): Fastest way to move native USDC to Arbitrum One for Hyperliquid perpetual margin deposits without CEX delays.
+- [How to Get HYPE Gas on HyperEVM (Chain ID 999) in 2 Seconds](https://ilyakasterinbn-maker.github.io/guides/how-to-get-hyperevm-hype-gas/): Fix an empty HyperEVM gas wallet fast by bridging USDC or ETH directly into native HYPE from Base, Arbitrum, or Ethereum.
+- [Bridge Base or Arbitrum USDC to Solana (SOL & USDC) Without a CEX](https://ilyakasterinbn-maker.github.io/guides/bridge-base-to-solana-without-cex/): Non-custodial cross-VM Relay v2 guide for moving EVM stablecoins straight into native Solana SOL or SPL USDC in ~1 second.
+- [MEV Protection Explained: How CoW Protocol Batch Auctions Stop Sandwich Attacks](https://ilyakasterinbn-maker.github.io/guides/mev-protection-cow-protocol-guide/): Learn how off-chain EIP-712 intent signing and solver batch auctions protect Base, Arbitrum, and Ethereum swaps from MEV.
+
+## Open-Source CLI & MCP Server
+- [perp-funding-cli v2.0.0](https://github.com/ilyakasterinbn-maker/perp-funding-cli): Zero-dependency Node.js CLI, stdio MCP server (`server.json`, 4 tools), and hourly GitHub Actions funding alert bot.
