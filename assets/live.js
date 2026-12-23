@@ -103,6 +103,7 @@ export async function loadOkxFunding(base) {
 export async function fetchRelayQuote({
   apiUrl = 'https://api.relay.link/quote/v2',
   user,
+  recipient,
   originChainId,
   destinationChainId,
   originCurrency,
@@ -114,24 +115,99 @@ export async function fetchRelayQuote({
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 12_000);
   try {
+    const payload = {
+      user,
+      originChainId: Number(originChainId),
+      destinationChainId: Number(destinationChainId),
+      originCurrency,
+      destinationCurrency,
+      amount: String(amountAtomic),
+      tradeType: 'EXACT_INPUT',
+      appFees: feeRecipient ? [{ recipient: feeRecipient, fee: String(feeBps) }] : [],
+    };
+    if (recipient) payload.recipient = recipient;
     const res = await fetch(apiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: ctrl.signal,
-      body: JSON.stringify({
-        user,
-        originChainId: Number(originChainId),
-        destinationChainId: Number(destinationChainId),
-        originCurrency,
-        destinationCurrency,
-        amount: String(amountAtomic),
-        tradeType: 'EXACT_INPUT',
-        appFees: feeRecipient ? [{ recipient: feeRecipient, fee: String(feeBps) }] : [],
-      }),
+      body: JSON.stringify(payload),
     });
     const data = await res.json().catch(() => null);
     if (!res.ok) throw new Error(data?.message || `Relay HTTP ${res.status}`);
     return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function scanEvmChainBalance({ rpc, address, usdcAddress, usdcDecimals = 6 }) {
+  const cleanAddr = String(address || '').toLowerCase();
+  const balData = `0x70a08231000000000000000000000000${cleanAddr.slice(2)}`;
+  const rpcCall = async (method, params) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 7000);
+    try {
+      const res = await fetch(rpc, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: ctrl.signal,
+        body: JSON.stringify({ jsonrpc: '2.0', method, params, id: 1 }),
+      });
+      const j = await res.json();
+      if (j.error) throw new Error(j.error.message || 'RPC error');
+      return j.result;
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+  try {
+    const [natHex, usdcHex] = await Promise.all([
+      rpcCall('eth_getBalance', [address, 'latest']),
+      usdcAddress ? rpcCall('eth_call', [{ to: usdcAddress, data: balData }, 'latest']).catch(() => '0x0') : Promise.resolve('0x0'),
+    ]);
+    const native = Number(BigInt(natHex || '0x0')) / 1e18;
+    const usdcRaw = usdcHex && usdcHex !== '0x' ? BigInt(usdcHex) : 0n;
+    const usdc = Number(usdcRaw) / (10 ** usdcDecimals);
+    return { ok: true, native, usdc };
+  } catch (e) {
+    return { ok: false, error: e.message || 'RPC error', native: 0, usdc: 0 };
+  }
+}
+
+export async function fetchCowQuote({
+  apiBase,
+  sellToken,
+  buyToken,
+  sellAmountAtomic,
+  from,
+  feeRecipient,
+  feeBps = 30,
+}) {
+  const appDataObj = {
+    version: '1.3.0',
+    appCode: 'PerpLab',
+    metadata: feeRecipient ? { partnerFee: { bps: Number(feeBps), recipient: feeRecipient } } : {},
+  };
+  const appData = JSON.stringify(appDataObj);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12_000);
+  try {
+    const res = await fetch(`${apiBase}/quote`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: ctrl.signal,
+      body: JSON.stringify({
+        sellToken,
+        buyToken,
+        from,
+        kind: 'sell',
+        sellAmountBeforeFee: String(sellAmountAtomic),
+        appData,
+      }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(data?.description || data?.errorType || `CoW HTTP ${res.status}`);
+    return { ...data, appDataString: appData };
   } finally {
     clearTimeout(timer);
   }

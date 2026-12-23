@@ -1,5 +1,5 @@
 import { calcClmmIL, calcFundingArb, calcPerpTrade, calcPositionSize, findBestVenueArb } from './math.js';
-import { fetchRelayQuote, fmtPct, fmtPrice, fmtUsd, loadBybitTickers, loadHyperliquidTickers, loadOkxFunding, loadOkxTickers } from './live.js';
+import { fetchCowQuote, fetchRelayQuote, fmtPct, fmtPrice, fmtUsd, loadBybitTickers, loadHyperliquidTickers, loadOkxFunding, loadOkxTickers, scanEvmChainBalance } from './live.js';
 
 const $ = (id) => document.getElementById(id);
 const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
@@ -438,15 +438,25 @@ function initSwapBridge() {
   const feeRecipient = root.dataset.feeRecipient || '';
   const feeBps = Number(root.dataset.feeBps || 30);
   const PLACEHOLDER_USER = '0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0';
+  const PREVIEW_SOL_RECIPIENT = '8K6XfMGqYu4URjbsLBrhXjDn3c1mNW3itzXnjk3FcEHG';
+  const isValidSol = (s) => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(String(s || '').trim());
 
   const fromChainEl = $('swap-from-chain');
   const toChainEl = $('swap-to-chain');
   const fromTokEl = $('swap-from-token');
   const toTokEl = $('swap-to-token');
   const amtEl = $('swap-amount');
+  const recipientWrap = $('swap-recipient-wrap');
+  const recipientEl = $('swap-recipient');
   const connectBtn = $('swap-connect-btn');
   const execBtn = $('swap-exec-btn');
   const statusEl = $('swap-status');
+
+  // Support URL query params for 1-click Gas Refuel / Wallet Scanner redirects
+  const qp = new URLSearchParams(window.location.search);
+  if (qp.get('fromChain') && fromChainEl && chains[qp.get('fromChain')] && !chains[qp.get('fromChain')].destOnly) fromChainEl.value = qp.get('fromChain');
+  if (qp.get('toChain') && toChainEl && chains[qp.get('toChain')]) toChainEl.value = qp.get('toChain');
+  if (qp.get('amount') && amtEl) amtEl.value = qp.get('amount');
 
   let connectedAccount = null;
   let lastQuote = null;
@@ -456,6 +466,12 @@ function initSwapBridge() {
     if (!statusEl) return;
     statusEl.className = `swap-status ${cls}`;
     statusEl.textContent = msg;
+  };
+
+  const syncRecipientVis = () => {
+    const isSvm = chains[toChainEl?.value]?.vmType === 'svm';
+    if (recipientWrap) recipientWrap.style.display = isSvm ? 'block' : 'none';
+    return isSvm;
   };
 
   const populateTokens = (chainSel, tokSel, preferred) => {
@@ -468,8 +484,9 @@ function initSwapBridge() {
     if (keys.includes(cur)) tokSel.value = cur;
   };
 
-  populateTokens(fromChainEl, fromTokEl, root.dataset.fromToken);
-  populateTokens(toChainEl, toTokEl, root.dataset.toToken);
+  populateTokens(fromChainEl, fromTokEl, qp.get('fromToken') || root.dataset.fromToken);
+  populateTokens(toChainEl, toTokEl, qp.get('toToken') || root.dataset.toToken);
+  syncRecipientVis();
 
   const requestQuote = async () => {
     const seq = ++quoteSeq;
@@ -477,6 +494,7 @@ function initSwapBridge() {
     const toCh = chains[toChainEl?.value];
     const fromTok = fromCh?.tokens?.[fromTokEl?.value];
     const toTok = toCh?.tokens?.[toTokEl?.value];
+    const isSvmDest = syncRecipientVis();
     if (!fromCh || !toCh || !fromTok || !toTok) return;
     if (fromCh.id === toCh.id && fromTok.address === toTok.address) {
       lastQuote = null;
@@ -494,12 +512,16 @@ function initSwapBridge() {
       return;
     }
 
+    const userSol = String(recipientEl?.value || '').trim();
+    const effectiveRecipient = isSvmDest ? (isValidSol(userSol) ? userSol : PREVIEW_SOL_RECIPIENT) : undefined;
+
     setStatus('Fetching live Relay Protocol quote…', 'muted');
     if (execBtn) execBtn.disabled = true;
     try {
       const q = await fetchRelayQuote({
         apiUrl,
         user: connectedAccount || PLACEHOLDER_USER,
+        recipient: effectiveRecipient,
         originChainId: fromCh.id,
         destinationChainId: toCh.id,
         originCurrency: fromTok.address,
@@ -527,13 +549,19 @@ function initSwapBridge() {
       setTxt('swap-gas', `$${(gasUsd + relayerUsd).toFixed(3)}`);
       setTxt('swap-app-fee', appFeeFmt ? `${appFeeFmt} ${appFeeSym} ($${appFeeUsd.toFixed(2)})` : `${(feeBps / 100).toFixed(2)}%`);
       setTxt('swap-steps-count', `${(q?.steps || []).length} tx step${(q?.steps || []).length === 1 ? '' : 's'}`);
-      setStatus(
-        connectedAccount
-          ? `Ready to execute from ${connectedAccount.slice(0, 6)}…${connectedAccount.slice(-4)} (${(q?.steps || []).length} wallet confirmations).`
-          : 'Live quote ready. Connect a wallet to execute non-custodially.',
-        'pos'
-      );
-      if (execBtn) execBtn.disabled = !connectedAccount || !(q?.steps?.length);
+
+      const needsSolAddr = isSvmDest && !isValidSol(userSol);
+      if (needsSolAddr) {
+        setStatus('Live preview ready. Enter your destination Solana wallet address above to enable execution.', 'warn');
+      } else {
+        setStatus(
+          connectedAccount
+            ? `Ready to execute from ${connectedAccount.slice(0, 6)}…${connectedAccount.slice(-4)} (${(q?.steps || []).length} wallet confirmations).`
+            : 'Live quote ready. Connect a wallet to execute non-custodially.',
+          'pos'
+        );
+      }
+      if (execBtn) execBtn.disabled = !connectedAccount || needsSolAddr || !(q?.steps?.length);
       setTxt('feed-status', 'LIVE: Relay v2');
     } catch (e) {
       if (seq !== quoteSeq) return;
@@ -551,10 +579,11 @@ function initSwapBridge() {
   };
 
   fromChainEl?.addEventListener('change', () => { populateTokens(fromChainEl, fromTokEl); scheduleQuote(); });
-  toChainEl?.addEventListener('change', () => { populateTokens(toChainEl, toTokEl); scheduleQuote(); });
+  toChainEl?.addEventListener('change', () => { populateTokens(toChainEl, toTokEl); syncRecipientVis(); scheduleQuote(); });
   fromTokEl?.addEventListener('change', scheduleQuote);
   toTokEl?.addEventListener('change', scheduleQuote);
   amtEl?.addEventListener('input', scheduleQuote);
+  recipientEl?.addEventListener('input', scheduleQuote);
 
   connectBtn?.addEventListener('click', async () => {
     if (!window.ethereum) {
@@ -641,6 +670,8 @@ function initBridgeFeeComparator() {
     { slug: 'optimism-usdc-to-arbitrum-usdc', label: 'Optimism USDC → Arbitrum USDC', fromChain: 10, fromTok: 'USDC', toChain: 42161, toTok: 'USDC' },
     { slug: 'ethereum-usdc-to-arbitrum-usdc', label: 'Ethereum USDC → Arbitrum USDC', fromChain: 1, fromTok: 'USDC', toChain: 42161, toTok: 'USDC' },
     { slug: 'base-usdc-to-hyperevm-hype', label: 'Base USDC → HyperEVM HYPE', fromChain: 8453, fromTok: 'USDC', toChain: 999, toTok: 'HYPE' },
+    { slug: 'base-usdc-to-solana-sol', label: 'Base USDC → Solana SOL', fromChain: 8453, fromTok: 'USDC', toChain: 792703809, toTok: 'SOL', recipient: '8K6XfMGqYu4URjbsLBrhXjDn3c1mNW3itzXnjk3FcEHG' },
+    { slug: 'base-usdc-to-bnb-chain-bnb', label: 'Base USDC → BNB Chain BNB', fromChain: 8453, fromTok: 'USDC', toChain: 56, toTok: 'BNB' },
     { slug: 'arbitrum-usdc-to-base-usdc', label: 'Arbitrum USDC → Base USDC', fromChain: 42161, fromTok: 'USDC', toChain: 8453, toTok: 'USDC' },
   ];
 
@@ -661,6 +692,7 @@ function initBridgeFeeComparator() {
         const q = await fetchRelayQuote({
           apiUrl,
           user: PLACEHOLDER_USER,
+          recipient: r.recipient,
           originChainId: r.fromChain,
           destinationChainId: r.toChain,
           originCurrency: fc.address,
@@ -709,6 +741,321 @@ function initBridgeFeeComparator() {
   runCompare();
 }
 
+function initWalletScanner() {
+  const root = $('wallet-scan-tool');
+  if (!root) return;
+  let chains;
+  try { chains = JSON.parse(root.dataset.chains || '{}'); } catch { return; }
+  const addrInput = $('scan-address');
+  const scanBtn = $('scan-run-btn');
+  const connectBtn = $('scan-connect-btn');
+  const statusEl = $('scan-status');
+  const tbody = $('scan-body');
+  if (!tbody) return;
+
+  const evmChains = Object.values(chains).filter((c) => c.rpc && c.vmType !== 'svm');
+  const isEvm = (s) => /^0x[0-9a-fA-F]{40}$/.test(String(s || '').trim());
+
+  const runScan = async (addr) => {
+    const clean = String(addr || '').trim();
+    if (!isEvm(clean)) {
+      if (statusEl) { statusEl.className = 'swap-status warn'; statusEl.textContent = 'Enter a valid 0x EVM wallet address (42 characters).'; }
+      return;
+    }
+    if (statusEl) { statusEl.className = 'swap-status muted'; statusEl.textContent = `Scanning ${evmChains.length} EVM chains in parallel via public RPCs…`; }
+    tbody.innerHTML = evmChains.map((c) => `<tr><td><strong>${c.name}</strong></td><td colspan="4" class="muted">Querying RPC…</td></tr>`).join('');
+
+    const [bybitMap, hlMap, ...balances] = await Promise.all([
+      loadBybitTickers().catch(() => new Map()),
+      loadHyperliquidTickers().catch(() => new Map()),
+      ...evmChains.map((c) => scanEvmChainBalance({
+        rpc: c.rpc,
+        address: clean,
+        usdcAddress: c.tokens?.USDC?.address,
+        usdcDecimals: c.tokens?.USDC?.decimals ?? 6,
+      })),
+    ]);
+
+    const priceOf = (sym) => {
+      if (sym === 'POL') return bybitMap.get('POL')?.price || bybitMap.get('MATIC')?.price || 0.25;
+      return hlMap.get(sym)?.price || bybitMap.get(sym)?.price || 0;
+    };
+
+    let totalGasUsd = 0;
+    let totalUsdc = 0;
+    let lowGasCount = 0;
+    let bestUsdcChain = null;
+    const rows = evmChains.map((c, idx) => {
+      const b = balances[idx];
+      const px = priceOf(c.nativeSym);
+      const gasUsd = b.ok ? b.native * px : 0;
+      if (b.ok) {
+        totalGasUsd += gasUsd;
+        totalUsdc += b.usdc;
+        if (gasUsd < 2) lowGasCount++;
+        if (!bestUsdcChain || b.usdc > bestUsdcChain.usdc) bestUsdcChain = { chain: c, usdc: b.usdc };
+      }
+      return { c, b, gasUsd };
+    });
+
+    const sourceChainId = (bestUsdcChain && bestUsdcChain.usdc >= 15) ? bestUsdcChain.chain.id : 8453;
+    tbody.innerHTML = rows.map(({ c, b, gasUsd }) => {
+      if (!b.ok) {
+        return `<tr><td><strong>${c.name}</strong></td><td colspan="3" class="muted">RPC error (${b.error})</td><td class="num"><a href="/swap/?fromChain=${sourceChainId}&fromToken=USDC&toChain=${c.id}&toToken=${c.nativeSym}&amount=15">Refuel →</a></td></tr>`;
+      }
+      const isLow = gasUsd < 2;
+      const srcForGas = sourceChainId === c.id ? (c.id === 8453 ? 42161 : 8453) : sourceChainId;
+      const refuelUrl = `/swap/?fromChain=${srcForGas}&fromToken=USDC&toChain=${c.id}&toToken=${c.nativeSym}&amount=15`;
+      const consolidateUrl = `/swap/?fromChain=${c.id}&fromToken=USDC&toChain=42161&toToken=USDC&amount=${Math.max(10, Math.floor(b.usdc))}`;
+      return `<tr>
+        <td><strong>${c.name}</strong></td>
+        <td class="num">${b.native.toFixed(5)} ${c.nativeSym} <span class="muted">(${fmtUsd(gasUsd)})</span></td>
+        <td class="num">${fmtUsd(b.usdc)}</td>
+        <td class="num"><span class="badge ${isLow ? '' : 'badge-green'}">${isLow ? 'Low Gas' : 'Funded'}</span></td>
+        <td class="num"><a href="${refuelUrl}"><strong>Refuel ${c.nativeSym}</strong></a>${b.usdc >= 10 && c.id !== 42161 ? ` · <a href="${consolidateUrl}">→ Arb USDC</a>` : ''}</td>
+      </tr>`;
+    }).join('');
+
+    setTxt('scan-total-gas', fmtUsd(totalGasUsd));
+    setTxt('scan-total-usdc', fmtUsd(totalUsdc));
+    setTxt('scan-low-count', `${lowGasCount} / ${evmChains.length}`);
+    setTxt('scan-best-source', bestUsdcChain && bestUsdcChain.usdc > 0 ? `${bestUsdcChain.chain.name} (${fmtUsd(bestUsdcChain.usdc)})` : 'None detected');
+    if (statusEl) {
+      statusEl.className = 'swap-status pos';
+      statusEl.textContent = `Scanned ${evmChains.length} chains for ${clean.slice(0, 6)}…${clean.slice(-4)} (read-only, zero wallet permissions needed).`;
+    }
+    setTxt('feed-status', `LIVE: ${evmChains.length} RPCs`);
+  };
+
+  scanBtn?.addEventListener('click', () => runScan(addrInput?.value));
+  addrInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') runScan(addrInput.value); });
+  connectBtn?.addEventListener('click', async () => {
+    if (!window.ethereum) {
+      if (statusEl) { statusEl.className = 'swap-status warn'; statusEl.textContent = 'No browser wallet detected. Paste any 0x address to scan read-only.'; }
+      return;
+    }
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      if (accounts?.[0] && addrInput) {
+        addrInput.value = accounts[0];
+        connectBtn.textContent = `${accounts[0].slice(0, 6)}…${accounts[0].slice(-4)}`;
+        runScan(accounts[0]);
+      }
+    } catch (e) {
+      if (statusEl) { statusEl.className = 'swap-status warn'; statusEl.textContent = `Cancelled: ${e.message || e}`; }
+    }
+  });
+
+  if (isEvm(addrInput?.value)) runScan(addrInput.value);
+}
+
+function initMevSwap() {
+  const root = $('mev-swap-tool');
+  if (!root) return;
+  let chains;
+  try { chains = JSON.parse(root.dataset.chains || '{}'); } catch { return; }
+  const feeRecipient = root.dataset.feeRecipient || '';
+  const feeBps = Number(root.dataset.feeBps || 30);
+  const vaultRelayer = root.dataset.vaultRelayer || '0xC92E8bdf79f0507f65a392b0ab4667716BFE0110';
+  const settlement = root.dataset.settlement || '0x9008D19f58AAbD9eD0D60971565AA8510560ab41';
+  const PLACEHOLDER_USER = '0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0';
+
+  const chainEl = $('cow-chain');
+  const sellEl = $('cow-sell');
+  const buyEl = $('cow-buy');
+  const amtEl = $('cow-amount');
+  const connectBtn = $('cow-connect-btn');
+  const approveBtn = $('cow-approve-btn');
+  const signBtn = $('cow-sign-btn');
+  const statusEl = $('cow-status');
+
+  let account = null;
+  let lastQuote = null;
+  let seqId = 0;
+
+  const setStatus = (msg, cls = 'muted') => {
+    if (!statusEl) return;
+    statusEl.className = `swap-status ${cls}`;
+    statusEl.textContent = msg;
+  };
+
+  const populate = () => {
+    const ch = chains[chainEl?.value];
+    if (!ch) return;
+    const keys = Object.keys(ch.tokens || {});
+    sellEl.innerHTML = keys.map((k) => `<option value="${k}">${k}</option>`).join('');
+    buyEl.innerHTML = keys.map((k) => `<option value="${k}">${k}</option>`).join('');
+    if (keys.includes('USDC')) sellEl.value = 'USDC';
+    if (keys.includes('WETH')) buyEl.value = 'WETH';
+  };
+  populate();
+
+  const refreshQuote = async () => {
+    const seq = ++seqId;
+    const ch = chains[chainEl?.value];
+    const sellTok = ch?.tokens?.[sellEl?.value];
+    const buyTok = ch?.tokens?.[buyEl?.value];
+    if (!ch || !sellTok || !buyTok) return;
+    if (sellTok.address === buyTok.address) {
+      lastQuote = null;
+      setTxt('cow-out', '—');
+      setStatus('Select two different tokens.', 'warn');
+      if (approveBtn) approveBtn.disabled = true;
+      if (signBtn) signBtn.disabled = true;
+      return;
+    }
+    const atomic = toAtomic(amtEl?.value, sellTok.decimals);
+    if (!atomic) return;
+    setStatus('Fetching MEV-protected CoW Protocol quote…', 'muted');
+    try {
+      const data = await fetchCowQuote({
+        apiBase: ch.apiBase,
+        sellToken: sellTok.address,
+        buyToken: buyTok.address,
+        sellAmountAtomic: atomic,
+        from: account || PLACEHOLDER_USER,
+        feeRecipient,
+        feeBps,
+      });
+      if (seq !== seqId) return;
+      lastQuote = data;
+      const q = data.quote;
+      const buyVal = Number(BigInt(q.buyAmount)) / (10 ** buyTok.decimals);
+      const netFee = Number(BigInt(q.feeAmount)) / (10 ** sellTok.decimals);
+      const exp = new Date(q.validTo * 1000).toLocaleTimeString();
+      setTxt('cow-out', `${buyVal.toFixed(buyTok.decimals === 6 ? 4 : 6)} ${buyTok.symbol}`);
+      setTxt('cow-net-fee', `${netFee.toFixed(sellTok.decimals === 6 ? 4 : 6)} ${sellTok.symbol}`);
+      setTxt('cow-ui-fee', `${(feeBps / 100).toFixed(2)}% (partnerFee)`);
+      setTxt('cow-valid', `Valid until ${exp}`);
+      setStatus(
+        account
+          ? 'MEV-protected quote ready. Approve once (if needed), then sign gasless EIP-712 order.'
+          : 'Live CoW batch-auction quote ready. Connect a wallet to trade MEV-free.',
+        'pos'
+      );
+      if (approveBtn) approveBtn.disabled = !account;
+      if (signBtn) signBtn.disabled = !account;
+      setTxt('feed-status', 'LIVE: CoW API');
+    } catch (e) {
+      if (seq !== seqId) return;
+      lastQuote = null;
+      setTxt('cow-out', '—');
+      setStatus(`Quote error: ${e.message || e}`, 'neg');
+      if (approveBtn) approveBtn.disabled = true;
+      if (signBtn) signBtn.disabled = true;
+    }
+  };
+
+  let timer;
+  const sched = () => { clearTimeout(timer); timer = setTimeout(refreshQuote, 350); };
+  chainEl?.addEventListener('change', () => { populate(); sched(); });
+  sellEl?.addEventListener('change', sched);
+  buyEl?.addEventListener('change', sched);
+  amtEl?.addEventListener('input', sched);
+
+  connectBtn?.addEventListener('click', async () => {
+    if (!window.ethereum) { setStatus('Install MetaMask, Rabby, or Coinbase Wallet.', 'warn'); return; }
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      account = accounts?.[0] || null;
+      if (account) {
+        connectBtn.textContent = `${account.slice(0, 6)}…${account.slice(-4)}`;
+        await refreshQuote();
+      }
+    } catch (e) { setStatus(`Cancelled: ${e.message || e}`, 'warn'); }
+  });
+
+  approveBtn?.addEventListener('click', async () => {
+    if (!window.ethereum || !account) return;
+    const ch = chains[chainEl.value];
+    const sellTok = ch?.tokens?.[sellEl.value];
+    try {
+      await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: `0x${ch.id.toString(16)}` }] });
+      const spender = vaultRelayer.slice(2).toLowerCase().padStart(64, '0');
+      const maxAmt = 'f'.repeat(64);
+      const txHash = await window.ethereum.request({
+        method: 'eth_sendTransaction',
+        params: [{ from: account, to: sellTok.address, data: `0x095ea7b3${spender}${maxAmt}`, value: '0x0' }],
+      });
+      setStatus(`Allowance tx sent: ${txHash.slice(0, 10)}… Wait for confirmation, then Sign Order.`, 'pos');
+    } catch (e) { setStatus(`Approve failed: ${e.message || e}`, 'neg'); }
+  });
+
+  signBtn?.addEventListener('click', async () => {
+    if (!window.ethereum || !account || !lastQuote?.quote) return;
+    const ch = chains[chainEl.value];
+    const q = lastQuote.quote;
+    try {
+      await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: `0x${ch.id.toString(16)}` }] });
+      const appDataHash = q.appDataHash;
+      const orderMsg = {
+        sellToken: q.sellToken,
+        buyToken: q.buyToken,
+        receiver: account,
+        sellAmount: String(BigInt(q.sellAmount) + BigInt(q.feeAmount || '0')),
+        buyAmount: String((BigInt(q.buyAmount) * 995n) / 1000n), // 0.5% slippage guard
+        validTo: q.validTo,
+        appData: appDataHash,
+        feeAmount: '0',
+        kind: 'sell',
+        partiallyFillable: false,
+        sellTokenBalance: 'erc20',
+        buyTokenBalance: 'erc20',
+      };
+      const typedData = {
+        types: {
+          EIP712Domain: [
+            { name: 'name', type: 'string' },
+            { name: 'version', type: 'string' },
+            { name: 'chainId', type: 'uint256' },
+            { name: 'verifyingContract', type: 'address' },
+          ],
+          Order: [
+            { name: 'sellToken', type: 'address' },
+            { name: 'buyToken', type: 'address' },
+            { name: 'receiver', type: 'address' },
+            { name: 'sellAmount', type: 'uint256' },
+            { name: 'buyAmount', type: 'uint256' },
+            { name: 'validTo', type: 'uint32' },
+            { name: 'appData', type: 'bytes32' },
+            { name: 'feeAmount', type: 'uint256' },
+            { name: 'kind', type: 'string' },
+            { name: 'partiallyFillable', type: 'bool' },
+            { name: 'sellTokenBalance', type: 'string' },
+            { name: 'buyTokenBalance', type: 'string' },
+          ],
+        },
+        domain: { name: 'Gnosis Protocol', version: 'v2', chainId: ch.id, verifyingContract: settlement },
+        primaryType: 'Order',
+        message: orderMsg,
+      };
+      setStatus('Sign gasless EIP-712 order in your wallet…', 'warn');
+      const sig = await window.ethereum.request({ method: 'eth_signTypedData_v4', params: [account, JSON.stringify(typedData)] });
+      const res = await fetch(`${ch.apiBase}/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...orderMsg,
+          appData: lastQuote.appDataString,
+          appDataHash,
+          from: account,
+          signingScheme: 'eip712',
+          signature: sig,
+          quoteId: lastQuote.id,
+        }),
+      });
+      const out = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(out?.description || out?.errorType || `Order HTTP ${res.status}`);
+      statusEl.className = 'swap-status pos';
+      statusEl.innerHTML = `Order submitted! Track on <a href="${ch.explorerBase}${out}" target="_blank" rel="noopener noreferrer">CoW Explorer</a>`;
+    } catch (e) {
+      setStatus(`Order error: ${e.message || e}`, 'neg');
+    }
+  });
+
+  refreshQuote();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initTickerStrip();
   initLiquidationCalc();
@@ -717,4 +1064,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initPositionSizer();
   initSwapBridge();
   initBridgeFeeComparator();
+  initWalletScanner();
+  initMevSwap();
 });

@@ -6,6 +6,9 @@
   <url><loc>https://ilyakasterinbn-maker.github.io/hyperliquid-funding-scanner/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/swap/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/bridge-fee-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/wallet-scanner/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/gas-refuel/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/mev-swap/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/swap/base-usdc-to-arbitrum-usdc/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/swap/ethereum-usdc-to-arbitrum-usdc/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/swap/optimism-usdc-to-arbitrum-usdc/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
@@ -24,6 +27,22 @@
   <url><loc>https://ilyakasterinbn-maker.github.io/swap/hyperevm-hype-to-arbitrum-usdc/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/swap/polygon-usdc-to-arbitrum-usdc/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/swap/polygon-usdc-to-base-usdc/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/base-usdc-to-solana-sol/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/base-usdc-to-solana-usdc/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/arbitrum-usdc-to-solana-sol/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/arbitrum-usdc-to-solana-usdc/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/ethereum-usdc-to-solana-sol/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/base-eth-to-solana-sol/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/base-usdc-to-arbitrum-eth-gas/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/arbitrum-usdc-to-base-eth-gas/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/base-usdc-to-optimism-eth-gas/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/base-usdc-to-polygon-pol-gas/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/base-usdc-to-bnb-chain-bnb/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/base-usdc-to-avalanche-avax/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/arbitrum-usdc-to-bnb-chain-bnb/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/arbitrum-usdc-to-avalanche-avax/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/avalanche-usdc-to-arbitrum-usdc/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/swap/bnb-usdc-to-arbitrum-usdc/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/clmm-impermanent-loss/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/position-sizer/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/btc-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
@@ -46,16 +65,16 @@
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/apt-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/tia-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/aave-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://ilyakasterinbn-maker.github.io/calc/dia-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/zec-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/calc/dia-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/init-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://ilyakasterinbn-maker.github.io/calc/soxl-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/btw-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://ilyakasterinbn-maker.github.io/calc/hype-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/calc/soxl-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/ant-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/calc/hype-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/meme-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://ilyakasterinbn-maker.github.io/calc/skhynix-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/xau-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/calc/skhynix-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/wld-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/strk-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/calc/home-liquidation-calculator/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
@@ -81,16 +100,16 @@
   <url><loc>https://ilyakasterinbn-maker.github.io/funding/apt-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/funding/tia-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/funding/aave-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
-  <url><loc>https://ilyakasterinbn-maker.github.io/funding/dia-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/funding/zec-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/funding/dia-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/funding/init-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
-  <url><loc>https://ilyakasterinbn-maker.github.io/funding/soxl-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/funding/btw-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
-  <url><loc>https://ilyakasterinbn-maker.github.io/funding/hype-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/funding/soxl-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/funding/ant-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/funding/hype-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/funding/meme-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
-  <url><loc>https://ilyakasterinbn-maker.github.io/funding/skhynix-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/funding/xau-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://ilyakasterinbn-maker.github.io/funding/skhynix-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/funding/wld-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/funding/strk-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://ilyakasterinbn-maker.github.io/funding/home-usdt/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq></url>
