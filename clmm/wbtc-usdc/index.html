@@ -20,7 +20,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
-      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/liquidation-calculator/" class="">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="active">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="">Guides</a></nav>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/hyperliquid-funding-scanner/" class="">Hyperliquid Arb</a><a href="/liquidation-calculator/" class="">Liquidation</a><a href="/clmm-impermanent-loss/" class="active">CLMM IL</a><a href="/position-sizer/" class="">Sizer</a><a href="/swap/" class="">Bridge & Swap</a><a href="/guides/" class="">Guides</a></nav>
       <span id="feed-status" class="status-live">Snapshot Ready</span>
     </div>
   </header>
@@ -65,8 +65,10 @@
       <p>Short WBTC perpetuals on Bybit or OKX to neutralize downside impermanent loss.</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
-      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+      <a class="btn btn-green" href="/swap/base-usdc-to-arbitrum-usdc/">Bridge USDC Now</a>
+      <a class="btn" href="https://app.hyperliquid.xyz/trade" target="_blank" rel="noopener noreferrer">Hyperliquid</a>
+      <a class="btn" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer">Bybit</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer">OKX</a>
     </div>
   </section>
         <section class="section faq">
@@ -77,8 +79,9 @@
   </main>
   <footer class="footer">
     <div class="container">
-      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
-      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5, OKX v5, Hyperliquid &amp; Relay Protocol v2 APIs. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/hyperliquid-funding-scanner/">Hyperliquid Arb</a> · <a href="/liquidation-calculator/">Liquidation Calc</a> · <a href="/clmm-impermanent-loss/">CLMM IL</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/swap/">Bridge &amp; Swap</a> · <a href="/guides/">Guides</a> · <a href="https://github.com/ilyakasterinbn-maker/perp-funding-cli" target="_blank" rel="noopener noreferrer">Open-Source CLI</a> · <a href="/sitemap.xml">Sitemap</a></p>
+      <p class="support-strip">Support / Sponsorship (USDC): Base/EVM <code>0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0</code> · Solana <code>8K6XfMGqYu4URjbsLBrhXjDn3c1mNW3itzXnjk3FcEHG</code></p>
     </div>
   </footer>
   <script type="module" src="/assets/tools.js"></script>

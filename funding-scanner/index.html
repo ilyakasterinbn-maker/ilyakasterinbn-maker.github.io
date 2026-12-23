@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Live Bybit vs OKX Funding Rate Arbitrage Scanner | PerpLab</title>
-  <meta name="description" content="Scan live perpetual funding-rate spreads between Bybit and OKX, compute net annualized APR, round-trip fees, and breakeven days.">
+  <title>Live Bybit vs Hyperliquid vs OKX Funding Arbitrage Scanner | PerpLab</title>
+  <meta name="description" content="Scan live perpetual funding-rate spreads across Bybit, Hyperliquid, and OKX, compute net annualized APR, round-trip fees, and breakeven days.">
   <meta name="google-site-verification" content="2k4SQpjT8ufIPgMkhKOYFGorrfJyZKkWMVlV5s2sOhA">
   <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/funding-scanner/">
-  <meta property="og:title" content="Live Bybit vs OKX Funding Rate Arbitrage Scanner | PerpLab">
-  <meta property="og:description" content="Scan live perpetual funding-rate spreads between Bybit and OKX, compute net annualized APR, round-trip fees, and breakeven days.">
+  <meta property="og:title" content="Live Bybit vs Hyperliquid vs OKX Funding Arbitrage Scanner | PerpLab">
+  <meta property="og:description" content="Scan live perpetual funding-rate spreads across Bybit, Hyperliquid, and OKX, compute net annualized APR, round-trip fees, and breakeven days.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/funding-scanner/">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="/assets/app.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PerpLab Funding Arbitrage Scanner","url":"https://ilyakasterinbn-maker.github.io/funding-scanner/","description":"Live cross-exchange funding rate arbitrage scanner.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PerpLab Funding Arbitrage Scanner","url":"https://ilyakasterinbn-maker.github.io/funding-scanner/","description":"Live 3-venue cross-exchange funding rate arbitrage scanner.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
-      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="active">Funding Scanner</a><a href="/liquidation-calculator/" class="">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="">Guides</a></nav>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="active">Funding Scanner</a><a href="/hyperliquid-funding-scanner/" class="">Hyperliquid Arb</a><a href="/liquidation-calculator/" class="">Liquidation</a><a href="/clmm-impermanent-loss/" class="">CLMM IL</a><a href="/position-sizer/" class="">Sizer</a><a href="/swap/" class="">Bridge & Swap</a><a href="/guides/" class="">Guides</a></nav>
       <span id="feed-status" class="status-live">Snapshot Ready</span>
     </div>
   </header>
   <main class="container">
-<section class="hero"><h1>Live Funding Rate Arbitrage Scanner</h1><p>Real-time Bybit v5 &amp; OKX v5 perpetual funding comparison with fee-adjusted breakeven and delta-neutral carry sizing.</p></section><section id="funding-tool" data-sym="" class="section">
+<section class="hero"><h1>Live Funding Rate Arbitrage Scanner</h1><p>Real-time Bybit v5, Hyperliquid (1h×8 normalized), &amp; OKX v5 perpetual funding comparison with fee-adjusted breakeven and delta-neutral carry sizing.</p></section><section id="funding-tool" data-sym="" data-funding-syms="BTC,ETH,SOL,XRP,DOGE,SUI,TON,AVAX,LINK,PEPE,WIF,ARB,OP,ADA,LTC,BNB,NEAR,APT,TIA,AAVE,ZEC,DIA,BTW,SOXL,HYPE,ANT,SKHYNIX,INIT,WLD,XAU,MEME,STRK,HOME,NVDA,ENA" class="section">
     <div class="tool-layout">
       <div class="card">
         <h3>Delta-Neutral Arb Sizer</h3>
@@ -46,30 +46,33 @@
       </div>
     </div>
     <div class="card" style="margin-top:20px">
-      <h3>Live Top-30 Bybit vs OKX Funding Spreads</h3>
-      <p class="muted">Sorted by absolute 8h funding rate across liquid USDT perpetuals (&gt;$2M 24h turnover).</p>
+      <h3>Live Top-30 Cross-Venue Funding Spreads (Bybit · Hyperliquid · OKX)</h3>
+      <p class="muted">Hyperliquid 1h rates are normalized to 8h (<code>rate1h × 8</code>). Filtered to markets with &gt;$2M 24h volume.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Symbol</th><th class="num">Price</th><th class="num">Bybit 8h</th><th class="num">Bybit APR</th><th class="num">OKX 8h</th><th class="num">Spread</th><th class="num">24h Vol</th><th class="num">Carry Bias</th></tr></thead>
-          <tbody id="funding-body"><tr><td colspan="8" class="muted">Loading live Bybit v5 &amp; OKX v5 funding rates…</td></tr></tbody>
+          <thead><tr><th>Symbol</th><th class="num">Price</th><th class="num">Bybit 8h</th><th class="num">HL 8h</th><th class="num">OKX 8h</th><th class="num">Best Spread</th><th class="num">APR%</th><th class="num">BE</th><th class="num">Long → Short</th></tr></thead>
+          <tbody id="funding-body"><tr><td colspan="9" class="muted">Loading live Bybit v5, Hyperliquid &amp; OKX v5 funding rates…</td></tr></tbody>
         </table>
       </div>
     </div>
   </section><section class="cta-band">
     <div>
-      <h3>Execute Delta-Neutral Legs with Low Fees</h3>
-      <p>Split collateral 50/50 between Bybit and OKX to capture funding spreads while hedging price direction.</p>
+      <h3>Need Margin on Arbitrum for Hyperliquid?</h3>
+      <p>Bridge Base, Ethereum, or Optimism USDC to Arbitrum in ~1 second via Relay v2.</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
-      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+      <a class="btn btn-green" href="/swap/base-usdc-to-arbitrum-usdc/">Bridge USDC Now</a>
+      <a class="btn" href="https://app.hyperliquid.xyz/trade" target="_blank" rel="noopener noreferrer">Hyperliquid</a>
+      <a class="btn" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer">Bybit</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer">OKX</a>
     </div>
   </section>
   </main>
   <footer class="footer">
     <div class="container">
-      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
-      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5, OKX v5, Hyperliquid &amp; Relay Protocol v2 APIs. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/hyperliquid-funding-scanner/">Hyperliquid Arb</a> · <a href="/liquidation-calculator/">Liquidation Calc</a> · <a href="/clmm-impermanent-loss/">CLMM IL</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/swap/">Bridge &amp; Swap</a> · <a href="/guides/">Guides</a> · <a href="https://github.com/ilyakasterinbn-maker/perp-funding-cli" target="_blank" rel="noopener noreferrer">Open-Source CLI</a> · <a href="/sitemap.xml">Sitemap</a></p>
+      <p class="support-strip">Support / Sponsorship (USDC): Base/EVM <code>0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0</code> · Solana <code>8K6XfMGqYu4URjbsLBrhXjDn3c1mNW3itzXnjk3FcEHG</code></p>
     </div>
   </footer>
   <script type="module" src="/assets/tools.js"></script>

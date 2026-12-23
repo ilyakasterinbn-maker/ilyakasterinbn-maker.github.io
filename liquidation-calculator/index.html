@@ -19,7 +19,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
-      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/liquidation-calculator/" class="active">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="">Guides</a></nav>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/hyperliquid-funding-scanner/" class="">Hyperliquid Arb</a><a href="/liquidation-calculator/" class="active">Liquidation</a><a href="/clmm-impermanent-loss/" class="">CLMM IL</a><a href="/position-sizer/" class="">Sizer</a><a href="/swap/" class="">Bridge & Swap</a><a href="/guides/" class="">Guides</a></nav>
       <span id="feed-status" class="status-live">Snapshot Ready</span>
     </div>
   </header>
@@ -27,7 +27,7 @@
 <section class="hero"><h1>Perpetual Liquidation &amp; Fee Calculator</h1><p>Model exact isolated or cross margin liquidation prices, MMR, funding drag, and maker vs taker fees across Bybit and OKX.</p></section><section id="liq-tool" data-sym="BTC" data-mmr="0.005" class="tool-layout">
     <div class="card">
       <div class="field">
-        <label>Side <span id="live-coin-price" class="muted">$47,237.20</span></label>
+        <label>Side <span id="live-coin-price" class="muted">$47,173.50</span></label>
         <div class="seg">
           <button id="btn-long" type="button" class="active-long">Long</button>
           <button id="btn-short" type="button">Short</button>
@@ -35,15 +35,15 @@
       </div>
       <div class="row-2">
         <div class="field"><label for="liq-ex">Exchange</label>
-          <select id="liq-ex"><option value="bybit">Bybit (5.5 bps taker)</option><option value="okx">OKX (5.0 bps taker)</option></select>
+          <select id="liq-ex"><option value="bybit">Bybit (5.5 bps taker)</option><option value="okx">OKX (5.0 bps taker)</option><option value="hyperliquid">Hyperliquid (4.5 bps taker)</option></select>
         </div>
         <div class="field"><label for="liq-mode">Margin Mode</label>
           <select id="liq-mode"><option value="isolated">Isolated</option><option value="cross">Cross (2× wallet)</option></select>
         </div>
       </div>
       <div class="row-2">
-        <div class="field"><label for="liq-entry">Entry Price (USD)</label><input id="liq-entry" type="number" step="any" value="47237.2"></div>
-        <div class="field"><label for="liq-exit">Exit Price (USD)</label><input id="liq-exit" type="number" step="any" value="49599"></div>
+        <div class="field"><label for="liq-entry">Entry Price (USD)</label><input id="liq-entry" type="number" step="any" value="47173.5"></div>
+        <div class="field"><label for="liq-exit">Exit Price (USD)</label><input id="liq-exit" type="number" step="any" value="49532"></div>
       </div>
       <div class="row-2">
         <div class="field"><label for="liq-margin">Margin (USDT)</label><input id="liq-margin" type="number" step="any" value="1000"></div>
@@ -76,19 +76,22 @@
     </div>
   </section><section class="cta-band">
     <div>
-      <h3>Trade with Lower Perp Fees</h3>
-      <p>Compare live maker/taker fee tiers on Bybit and OKX before sizing leveraged positions.</p>
+      <h3>Fund Margin Across Base, Arbitrum &amp; Ethereum in Seconds</h3>
+      <p>Non-custodial Relay v2 cross-chain swaps (0.30% transparent routing fee) — move USDC straight to Arbitrum for Hyperliquid or compare exchange fees.</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
-      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+      <a class="btn btn-green" href="/swap/base-usdc-to-arbitrum-usdc/">Bridge USDC Now</a>
+      <a class="btn" href="https://app.hyperliquid.xyz/trade" target="_blank" rel="noopener noreferrer">Hyperliquid</a>
+      <a class="btn" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer">Bybit</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer">OKX</a>
     </div>
   </section>
   </main>
   <footer class="footer">
     <div class="container">
-      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
-      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5, OKX v5, Hyperliquid &amp; Relay Protocol v2 APIs. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/hyperliquid-funding-scanner/">Hyperliquid Arb</a> · <a href="/liquidation-calculator/">Liquidation Calc</a> · <a href="/clmm-impermanent-loss/">CLMM IL</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/swap/">Bridge &amp; Swap</a> · <a href="/guides/">Guides</a> · <a href="https://github.com/ilyakasterinbn-maker/perp-funding-cli" target="_blank" rel="noopener noreferrer">Open-Source CLI</a> · <a href="/sitemap.xml">Sitemap</a></p>
+      <p class="support-strip">Support / Sponsorship (USDC): Base/EVM <code>0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0</code> · Solana <code>8K6XfMGqYu4URjbsLBrhXjDn3c1mNW3itzXnjk3FcEHG</code></p>
     </div>
   </footer>
   <script type="module" src="/assets/tools.js"></script>

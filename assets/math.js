@@ -81,29 +81,48 @@ export function calcPerpTrade({
   };
 }
 
+export const VENUE_FEES = {
+  bybit: { name: 'Bybit', makerBps: 2.0, takerBps: 5.5 },
+  okx: { name: 'OKX', makerBps: 2.0, takerBps: 5.0 },
+  hyperliquid: { name: 'Hyperliquid', makerBps: 1.5, takerBps: 4.5 },
+};
+
 export function calcFundingArb({
   bybitRate8h = 0.00018,
   okxRate8h = 0.00005,
+  rateA8h,
+  rateB8h,
+  venueA = 'bybit',
+  venueB = 'okx',
   capital = 10000,
   leverage = 2,
   bybitTakerBps = 5.5,
   okxTakerBps = 5.0,
+  takerBpsA,
+  takerBpsB,
 }) {
+  const rA = rateA8h !== undefined ? Number(rateA8h) : Number(bybitRate8h);
+  const rB = rateB8h !== undefined ? Number(rateB8h) : Number(okxRate8h);
+  const feeA = takerBpsA !== undefined ? Number(takerBpsA) : (rateA8h !== undefined ? (VENUE_FEES[venueA]?.takerBps ?? 5.5) : bybitTakerBps);
+  const feeB = takerBpsB !== undefined ? Number(takerBpsB) : (rateB8h !== undefined ? (VENUE_FEES[venueB]?.takerBps ?? 5.0) : okxTakerBps);
+  const nameA = rateA8h !== undefined ? (VENUE_FEES[venueA]?.name ?? venueA) : 'Bybit';
+  const nameB = rateB8h !== undefined ? (VENUE_FEES[venueB]?.name ?? venueB) : 'OKX';
+
   const cap = Math.max(0, Number(capital) || 0);
   const lev = Math.max(1, Number(leverage) || 1);
   // Half capital per exchange leg for delta-neutral position
   const legNotional = (cap / 2) * lev;
-  const spread8h = Number(bybitRate8h) - Number(okxRate8h);
+  const spread8h = rA - rB;
   const absSpread8h = Math.abs(spread8h);
-  const shortVenue = spread8h >= 0 ? 'Bybit' : 'OKX';
-  const longVenue = spread8h >= 0 ? 'OKX' : 'Bybit';
+  const shortVenue = spread8h >= 0 ? nameA : nameB;
+  const longVenue = spread8h >= 0 ? nameB : nameA;
 
   const incomePer8h = legNotional * absSpread8h;
   const incomePerDay = incomePer8h * 3;
   const annualizedAprPct = cap > 0 ? ((incomePerDay * 365) / cap) * 100 : 0;
 
-  // Entry + exit on both legs = 2 * legNotional * (bybitRate + okxRate)
-  const roundTripFee = 2 * legNotional * ((bybitTakerBps + okxTakerBps) / 10000);
+  // Entry + exit on both legs = 2 * legNotional * (feeA + feeB)
+  const roundTripFee = 2 * legNotional * ((feeA + feeB) / 10000);
   const breakevenIntervals = incomePer8h > 0 ? roundTripFee / incomePer8h : Infinity;
   const breakevenDays = Number.isFinite(breakevenIntervals) ? breakevenIntervals / 3 : Infinity;
   const net30d = incomePerDay * 30 - roundTripFee;
@@ -123,6 +142,30 @@ export function calcFundingArb({
     breakevenDays,
     net30d,
   };
+}
+
+export function findBestVenueArb(quotesByVenue, { capital = 10000, leverage = 2 } = {}) {
+  const entries = Object.entries(quotesByVenue || {}).filter(([, q]) => q !== null && q !== undefined && Number.isFinite(Number(q)));
+  if (entries.length < 2) return null;
+  let best = null;
+  for (let i = 0; i < entries.length; i++) {
+    for (let j = i + 1; j < entries.length; j++) {
+      const [vA, rA] = entries[i];
+      const [vB, rB] = entries[j];
+      const arb = calcFundingArb({
+        rateA8h: Number(rA),
+        rateB8h: Number(rB),
+        venueA: vA,
+        venueB: vB,
+        capital,
+        leverage,
+      });
+      if (!best || arb.annualizedAprPct > best.annualizedAprPct) {
+        best = { ...arb, venueA: vA, venueB: vB };
+      }
+    }
+  }
+  return best;
 }
 
 /**

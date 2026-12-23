@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyperliquid vs Bybit vs OKX Funding Rate Arbitrage Scanner | PerpLab</title>
+  <meta name="description" content="Live Hyperliquid 1h funding normalized to 8h vs Bybit and OKX perpetuals. Find top delta-neutral APR spreads, fee breakeven days, and long/short legs.">
+  <meta name="google-site-verification" content="2k4SQpjT8ufIPgMkhKOYFGorrfJyZKkWMVlV5s2sOhA">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/hyperliquid-funding-scanner/">
+  <meta property="og:title" content="Hyperliquid vs Bybit vs OKX Funding Rate Arbitrage Scanner | PerpLab">
+  <meta property="og:description" content="Live Hyperliquid 1h funding normalized to 8h vs Bybit and OKX perpetuals. Find top delta-neutral APR spreads, fee breakeven days, and long/short legs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/hyperliquid-funding-scanner/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hyperliquid Funding Arbitrage Scanner","url":"https://ilyakasterinbn-maker.github.io/hyperliquid-funding-scanner/","description":"Live Hyperliquid vs Bybit vs OKX funding spread scanner.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you compare Hyperliquid 1-hour funding to Bybit and OKX 8-hour funding?","acceptedAnswer":{"@type":"Answer","text":"Hyperliquid settles funding every 1 hour, while Bybit and OKX settle every 8 hours on major pairs. Multiply Hyperliquid’s 1h rate by 8 to normalize all three venues to the exact same 8h basis before subtracting."}},{"@type":"Question","name":"What taker fees are included in the breakeven calculation?","acceptedAnswer":{"@type":"Answer","text":"Standard VIP-0 taker fees on entry and exit for both legs: 4.5 bps on Hyperliquid, 5.0 bps on OKX, and 5.5 bps on Bybit. Lower maker fees shrink breakeven days dramatically."}},{"@type":"Question","name":"How can I fund Hyperliquid margin quickly from Base or Ethereum?","acceptedAnswer":{"@type":"Answer","text":"Hyperliquid deposits use USDC on Arbitrum. Use our instant non-custodial Base-to-Arbitrum USDC bridge powered by Relay v2 to move collateral in seconds."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/hyperliquid-funding-scanner/" class="active">Hyperliquid Arb</a><a href="/liquidation-calculator/" class="">Liquidation</a><a href="/clmm-impermanent-loss/" class="">CLMM IL</a><a href="/position-sizer/" class="">Sizer</a><a href="/swap/" class="">Bridge & Swap</a><a href="/guides/" class="">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<section class="hero"><h1>Hyperliquid vs Bybit vs OKX Funding Arb Scanner</h1><p>Hyperliquid settles every <strong>1 hour</strong> while CEXs settle every <strong>8 hours</strong>. This live scanner normalizes rates to 8h, factors real VIP-0 taker fees, and highlights the best delta-neutral legs. Prefer terminal? Run our <a href="https://github.com/ilyakasterinbn-maker/perp-funding-cli" target="_blank" rel="noopener noreferrer">open-source perp-funding-cli</a>.</p></section>
+      <section id="funding-tool" data-sym="BTC" data-funding-syms="BTC,ETH,SOL,XRP,DOGE,SUI,TON,AVAX,LINK,PEPE,WIF,ARB,OP,ADA,LTC,BNB,NEAR,APT,TIA,AAVE,ZEC,DIA,BTW,SOXL,HYPE,ANT,SKHYNIX,INIT,WLD,XAU,MEME,STRK,HOME,NVDA,ENA" class="section">
+        <div class="card">
+          <h3>Live 3-Venue Hyperliquid Funding Spreads</h3>
+          <p class="muted">Pre-rendered from live snapshot and upgraded automatically in your browser from Hyperliquid, Bybit v5, and OKX v5 APIs.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Symbol</th><th class="num">Price</th><th class="num">Bybit 8h</th><th class="num">HL 8h</th><th class="num">OKX 8h</th><th class="num">Best Spread</th><th class="num">APR%</th><th class="num">BE</th><th class="num">Long → Short</th></tr></thead>
+              <tbody id="hl-funding-body"><tr><td><a href="/funding/init-usdt/"><strong>INIT</strong></a></td><td class="num">$0.18333</td><td class="num neg">-0.0165%</td><td class="num neg">-1.8218%</td><td class="num">—</td><td class="num">180.53 bps</td><td class="num pos">1976.9%</td><td class="num">0.0d</td><td class="num">Hyperliquid → Bybit</td></tr><tr><td><a href="/funding/meme-usdt/"><strong>MEME</strong></a></td><td class="num">$0.00036900</td><td class="num neg">-0.2947%</td><td class="num neg">-0.8037%</td><td class="num">—</td><td class="num">50.90 bps</td><td class="num pos">557.4%</td><td class="num">0.1d</td><td class="num">Hyperliquid → Bybit</td></tr><tr><td><strong>NOT</strong></td><td class="num">$0.00026600</td><td class="num neg">-0.0624%</td><td class="num neg">-0.1507%</td><td class="num">—</td><td class="num">8.83 bps</td><td class="num pos">96.7%</td><td class="num">0.8d</td><td class="num">Hyperliquid → Bybit</td></tr><tr><td><strong>WLFI</strong></td><td class="num">$0.00684</td><td class="num neg">-0.0633%</td><td class="num neg">-0.1441%</td><td class="num">—</td><td class="num">8.08 bps</td><td class="num pos">88.5%</td><td class="num">0.8d</td><td class="num">Hyperliquid → Bybit</td></tr><tr><td><strong>ARK</strong></td><td class="num">$0.10667</td><td class="num neg">-0.0681%</td><td class="num pos">0.0000%</td><td class="num">—</td><td class="num">6.81 bps</td><td class="num pos">74.6%</td><td class="num">1.0d</td><td class="num">Bybit → Hyperliquid</td></tr><tr><td><strong>GALA</strong></td><td class="num">$0.00082300</td><td class="num neg">-0.1046%</td><td class="num neg">-0.0456%</td><td class="num">—</td><td class="num">5.90 bps</td><td class="num pos">64.6%</td><td class="num">1.1d</td><td class="num">Bybit → Hyperliquid</td></tr><tr><td><strong>FET</strong></td><td class="num">$0.08002</td><td class="num pos">0.0050%</td><td class="num pos">0.0585%</td><td class="num">—</td><td class="num">5.35 bps</td><td class="num pos">58.6%</td><td class="num">1.2d</td><td class="num">Bybit → Hyperliquid</td></tr><tr><td><a href="/funding/aave-usdt/"><strong>AAVE</strong></a></td><td class="num">$90.690</td><td class="num neg">-0.0065%</td><td class="num neg">-0.0459%</td><td class="num">—</td><td class="num">3.94 bps</td><td class="num pos">43.1%</td><td class="num">1.7d</td><td class="num">Hyperliquid → Bybit</td></tr><tr><td><strong>XLM</strong></td><td class="num">$0.11377</td><td class="num pos">0.0100%</td><td class="num neg">-0.0258%</td><td class="num">—</td><td class="num">3.58 bps</td><td class="num pos">39.2%</td><td class="num">1.9d</td><td class="num">Hyperliquid → Bybit</td></tr><tr><td><a href="/funding/doge-usdt/"><strong>DOGE</strong></a></td><td class="num">$0.04936</td><td class="num neg">-0.0256%</td><td class="num pos">0.0100%</td><td class="num">—</td><td class="num">3.56 bps</td><td class="num pos">39.0%</td><td class="num">1.9d</td><td class="num">Bybit → Hyperliquid</td></tr><tr><td><strong>GRIFFAIN</strong></td><td class="num">$0.00907</td><td class="num pos">0.0050%</td><td class="num pos">0.0356%</td><td class="num">—</td><td class="num">3.06 bps</td><td class="num pos">33.5%</td><td class="num">2.2d</td><td class="num">Bybit → Hyperliquid</td></tr><tr><td><strong>CRV</strong></td><td class="num">$0.13166</td><td class="num pos">0.0085%</td><td class="num neg">-0.0202%</td><td class="num">—</td><td class="num">2.87 bps</td><td class="num pos">31.4%</td><td class="num">2.3d</td><td class="num">Hyperliquid → Bybit</td></tr><tr><td><strong>CC</strong></td><td class="num">$0.08069</td><td class="num neg">-0.0168%</td><td class="num pos">0.0100%</td><td class="num">—</td><td class="num">2.67 bps</td><td class="num pos">29.3%</td><td class="num">2.5d</td><td class="num">Bybit → Hyperliquid</td></tr><tr><td><a href="/funding/wld-usdt/"><strong>WLD</strong></a></td><td class="num">$0.24262</td><td class="num neg">-0.0733%</td><td class="num neg">-0.0475%</td><td class="num">—</td><td class="num">2.58 bps</td><td class="num pos">28.2%</td><td class="num">2.6d</td><td class="num">Bybit → Hyperliquid</td></tr><tr><td><strong>APE</strong></td><td class="num">$0.05059</td><td class="num neg">-0.0029%</td><td class="num neg">-0.0281%</td><td class="num">—</td><td class="num">2.52 bps</td><td class="num pos">27.6%</td><td class="num">2.6d</td><td class="num">Hyperliquid → Bybit</td></tr><tr><td><strong>KAS</strong></td><td class="num">$0.02236</td><td class="num pos">0.0050%</td><td class="num pos">0.0284%</td><td class="num">—</td><td class="num">2.34 bps</td><td class="num pos">25.6%</td><td class="num">2.9d</td><td class="num">Bybit → Hyperliquid</td></tr><tr><td><strong>PENDLE</strong></td><td class="num">$0.92066</td><td class="num neg">-0.0098%</td><td class="num pos">0.0100%</td><td class="num">—</td><td class="num">1.98 bps</td><td class="num pos">21.7%</td><td class="num">3.4d</td><td class="num">Bybit → Hyperliquid</td></tr><tr><td><strong>RENDER</strong></td><td class="num">$1.003</td><td class="num neg">-0.0036%</td><td class="num neg">-0.0234%</td><td class="num">—</td><td class="num">1.98 bps</td><td class="num pos">21.7%</td><td class="num">3.4d</td><td class="num">Hyperliquid → Bybit</td></tr><tr><td><a href="/funding/op-usdt/"><strong>OP</strong></a></td><td class="num">$0.06269</td><td class="num pos">0.0100%</td><td class="num neg">-0.0097%</td><td class="num">—</td><td class="num">1.97 bps</td><td class="num pos">21.6%</td><td class="num">3.4d</td><td class="num">Hyperliquid → Bybit</td></tr><tr><td><strong>JUP</strong></td><td class="num">$0.19253</td><td class="num pos">0.0050%</td><td class="num neg">-0.0135%</td><td class="num">—</td><td class="num">1.85 bps</td><td class="num pos">20.3%</td><td class="num">3.6d</td><td class="num">Hyperliquid → Bybit</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="cta-band">
+    <div>
+      <h3>Bridge USDC to Arbitrum for Hyperliquid</h3>
+      <p>Move USDC from Base, Ethereum, or Optimism to Arbitrum in seconds with live Relay v2 quotes.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-green" href="/swap/base-usdc-to-arbitrum-usdc/">Bridge USDC Now</a>
+      <a class="btn" href="https://app.hyperliquid.xyz/trade" target="_blank" rel="noopener noreferrer">Hyperliquid</a>
+      <a class="btn" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer">Bybit</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer">OKX</a>
+    </div>
+  </section>
+      <section class="section faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <details><summary>How do you compare Hyperliquid 1-hour funding to Bybit and OKX 8-hour funding?</summary><p>Hyperliquid settles funding every 1 hour, while Bybit and OKX settle every 8 hours on major pairs. Multiply Hyperliquid’s 1h rate by 8 to normalize all three venues to the exact same 8h basis before subtracting.</p></details>
+    <details><summary>What taker fees are included in the breakeven calculation?</summary><p>Standard VIP-0 taker fees on entry and exit for both legs: 4.5 bps on Hyperliquid, 5.0 bps on OKX, and 5.5 bps on Bybit. Lower maker fees shrink breakeven days dramatically.</p></details>
+    <details><summary>How can I fund Hyperliquid margin quickly from Base or Ethereum?</summary><p>Hyperliquid deposits use USDC on Arbitrum. Use our instant non-custodial Base-to-Arbitrum USDC bridge powered by Relay v2 to move collateral in seconds.</p></details>
+  </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5, OKX v5, Hyperliquid &amp; Relay Protocol v2 APIs. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/hyperliquid-funding-scanner/">Hyperliquid Arb</a> · <a href="/liquidation-calculator/">Liquidation Calc</a> · <a href="/clmm-impermanent-loss/">CLMM IL</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/swap/">Bridge &amp; Swap</a> · <a href="/guides/">Guides</a> · <a href="https://github.com/ilyakasterinbn-maker/perp-funding-cli" target="_blank" rel="noopener noreferrer">Open-Source CLI</a> · <a href="/sitemap.xml">Sitemap</a></p>
+      <p class="support-strip">Support / Sponsorship (USDC): Base/EVM <code>0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0</code> · Solana <code>8K6XfMGqYu4URjbsLBrhXjDn3c1mNW3itzXnjk3FcEHG</code></p>
+    </div>
+  </footer>
+  <script type="module" src="/assets/tools.js"></script>
+</body>
+</html>

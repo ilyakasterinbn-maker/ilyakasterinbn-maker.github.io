@@ -20,14 +20,14 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
-      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="active">Funding Scanner</a><a href="/liquidation-calculator/" class="">Liquidation Calc</a><a href="/clmm-impermanent-loss/" class="">CLMM IL Sim</a><a href="/position-sizer/" class="">Position Sizer</a><a href="/guides/" class="">Guides</a></nav>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="active">Funding Scanner</a><a href="/hyperliquid-funding-scanner/" class="">Hyperliquid Arb</a><a href="/liquidation-calculator/" class="">Liquidation</a><a href="/clmm-impermanent-loss/" class="">CLMM IL</a><a href="/position-sizer/" class="">Sizer</a><a href="/swap/" class="">Bridge & Swap</a><a href="/guides/" class="">Guides</a></nav>
       <span id="feed-status" class="status-live">Snapshot Ready</span>
     </div>
   </header>
   <main class="container">
 <div class="breadcrumbs"><a href="/">Home</a> / <a href="/funding-scanner/">Funding Scanner</a> / ADAUSDT</div>
         <section class="hero"><h1>Cardano (ADA) Funding Rate &amp; Carry Arbitrage</h1><p>Compare live ADAUSDT 8-hour funding rates on Bybit v5 and OKX v5 and estimate net carry APR after exchange fees.</p></section>
-        <section id="funding-tool" data-sym="ADA" class="section">
+        <section id="funding-tool" data-sym="ADA" data-funding-syms="" class="section">
     <div class="tool-layout">
       <div class="card">
         <h3>Delta-Neutral Arb Sizer</h3>
@@ -49,12 +49,12 @@
       </div>
     </div>
     <div class="card" style="margin-top:20px">
-      <h3>Live Top-30 Bybit vs OKX Funding Spreads</h3>
-      <p class="muted">Sorted by absolute 8h funding rate across liquid USDT perpetuals (&gt;$2M 24h turnover).</p>
+      <h3>Live Top-30 Cross-Venue Funding Spreads (Bybit · Hyperliquid · OKX)</h3>
+      <p class="muted">Hyperliquid 1h rates are normalized to 8h (<code>rate1h × 8</code>). Filtered to markets with &gt;$2M 24h volume.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Symbol</th><th class="num">Price</th><th class="num">Bybit 8h</th><th class="num">Bybit APR</th><th class="num">OKX 8h</th><th class="num">Spread</th><th class="num">24h Vol</th><th class="num">Carry Bias</th></tr></thead>
-          <tbody id="funding-body"><tr><td colspan="8" class="muted">Loading live Bybit v5 &amp; OKX v5 funding rates…</td></tr></tbody>
+          <thead><tr><th>Symbol</th><th class="num">Price</th><th class="num">Bybit 8h</th><th class="num">HL 8h</th><th class="num">OKX 8h</th><th class="num">Best Spread</th><th class="num">APR%</th><th class="num">BE</th><th class="num">Long → Short</th></tr></thead>
+          <tbody id="funding-body"><tr><td colspan="9" class="muted">Loading live Bybit v5, Hyperliquid &amp; OKX v5 funding rates…</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -65,8 +65,10 @@
       <p>Compare maker/taker execution fees on Bybit and OKX before placing delta-neutral ADA orders.</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-primary" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer sponsored">Open Bybit Futures</a>
-      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer sponsored">Open OKX Swap</a>
+      <a class="btn btn-green" href="/swap/base-usdc-to-arbitrum-usdc/">Bridge USDC Now</a>
+      <a class="btn" href="https://app.hyperliquid.xyz/trade" target="_blank" rel="noopener noreferrer">Hyperliquid</a>
+      <a class="btn" href="https://www.bybit.com/en/trade/usdt/BTCUSDT" target="_blank" rel="noopener noreferrer">Bybit</a>
+      <a class="btn" href="https://www.okx.com/trade-swap/btc-usdt-swap" target="_blank" rel="noopener noreferrer">OKX</a>
     </div>
   </section>
         <section class="section faq">
@@ -78,8 +80,9 @@
   </main>
   <footer class="footer">
     <div class="container">
-      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5 &amp; OKX v5 market feeds. All math runs locally in your browser. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
-      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/liquidation-calculator/">Liquidation Calculator</a> · <a href="/clmm-impermanent-loss/">CLMM IL Simulator</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/guides/">Guides</a> · <a href="/sitemap.xml">Sitemap</a></p>
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5, OKX v5, Hyperliquid &amp; Relay Protocol v2 APIs. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/hyperliquid-funding-scanner/">Hyperliquid Arb</a> · <a href="/liquidation-calculator/">Liquidation Calc</a> · <a href="/clmm-impermanent-loss/">CLMM IL</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/swap/">Bridge &amp; Swap</a> · <a href="/guides/">Guides</a> · <a href="https://github.com/ilyakasterinbn-maker/perp-funding-cli" target="_blank" rel="noopener noreferrer">Open-Source CLI</a> · <a href="/sitemap.xml">Sitemap</a></p>
+      <p class="support-strip">Support / Sponsorship (USDC): Base/EVM <code>0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0</code> · Solana <code>8K6XfMGqYu4URjbsLBrhXjDn3c1mNW3itzXnjk3FcEHG</code></p>
     </div>
   </footer>
   <script type="module" src="/assets/tools.js"></script>

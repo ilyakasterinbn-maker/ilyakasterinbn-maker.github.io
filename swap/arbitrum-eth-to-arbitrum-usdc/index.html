@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swap Arbitrum ETH to USDC — Live Quote &amp; Instant Settlement | PerpLab</title>
+  <meta name="description" content="Convert Arbitrum ETH into native USDC collateral for perpetual futures or funding-rate carry positions.">
+  <meta name="google-site-verification" content="2k4SQpjT8ufIPgMkhKOYFGorrfJyZKkWMVlV5s2sOhA">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/swap/arbitrum-eth-to-arbitrum-usdc/">
+  <meta property="og:title" content="Swap Arbitrum ETH to USDC — Live Quote &amp; Instant Settlement | PerpLab">
+  <meta property="og:description" content="Convert Arbitrum ETH into native USDC collateral for perpetual futures or funding-rate carry positions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/swap/arbitrum-eth-to-arbitrum-usdc/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Swap Arbitrum ETH to USDC","url":"https://ilyakasterinbn-maker.github.io/swap/arbitrum-eth-to-arbitrum-usdc/","description":"Convert Arbitrum ETH into native USDC collateral for perpetual futures or funding-rate carry positions.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How fast is Swap Arbitrum ETH to USDC?","acceptedAnswer":{"@type":"Answer","text":"Relay Protocol v2 typically settles Arbitrum → Arbitrum routes in 1–10 seconds once confirmed in your wallet, versus up to 7 days for native optimistic rollup withdrawals."}},{"@type":"Question","name":"What is the total cost to move 0.1 ETH?","acceptedAnswer":{"@type":"Answer","text":"The live quote above breaks down exact network gas, Relay relayer fee, and PerpLab’s 0.30% routing fee before you sign."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>PerpLab</span></a>
+      <nav class="nav"><a href="/" class="">Hub</a><a href="/funding-scanner/" class="">Funding Scanner</a><a href="/hyperliquid-funding-scanner/" class="">Hyperliquid Arb</a><a href="/liquidation-calculator/" class="">Liquidation</a><a href="/clmm-impermanent-loss/" class="">CLMM IL</a><a href="/position-sizer/" class="">Sizer</a><a href="/swap/" class="active">Bridge & Swap</a><a href="/guides/" class="">Guides</a></nav>
+      <span id="feed-status" class="status-live">Snapshot Ready</span>
+    </div>
+  </header>
+  <main class="container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/swap/">Bridge &amp; Swap</a> / Swap Arbitrum ETH to USDC</div>
+        <section class="hero"><h1>Swap Arbitrum ETH to USDC</h1><p>Convert Arbitrum ETH into native USDC collateral for perpetual futures or funding-rate carry positions.</p></section>
+        <section id="swap-tool" class="tool-layout"
+    data-chains='{&quot;1&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Ethereum&quot;,&quot;slug&quot;:&quot;ethereum&quot;,&quot;explorer&quot;:&quot;https://etherscan.io/tx/&quot;,&quot;tokens&quot;:{&quot;USDC&quot;:{&quot;symbol&quot;:&quot;USDC&quot;,&quot;address&quot;:&quot;0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&quot;,&quot;decimals&quot;:6},&quot;USDT&quot;:{&quot;symbol&quot;:&quot;USDT&quot;,&quot;address&quot;:&quot;0xdAC17F958D2ee523a2206206994597C13D831ec7&quot;,&quot;decimals&quot;:6},&quot;ETH&quot;:{&quot;symbol&quot;:&quot;ETH&quot;,&quot;address&quot;:&quot;0x0000000000000000000000000000000000000000&quot;,&quot;decimals&quot;:18}}},&quot;10&quot;:{&quot;id&quot;:10,&quot;name&quot;:&quot;Optimism&quot;,&quot;slug&quot;:&quot;optimism&quot;,&quot;explorer&quot;:&quot;https://optimistic.etherscan.io/tx/&quot;,&quot;tokens&quot;:{&quot;USDC&quot;:{&quot;symbol&quot;:&quot;USDC&quot;,&quot;address&quot;:&quot;0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85&quot;,&quot;decimals&quot;:6},&quot;ETH&quot;:{&quot;symbol&quot;:&quot;ETH&quot;,&quot;address&quot;:&quot;0x0000000000000000000000000000000000000000&quot;,&quot;decimals&quot;:18}}},&quot;8453&quot;:{&quot;id&quot;:8453,&quot;name&quot;:&quot;Base&quot;,&quot;slug&quot;:&quot;base&quot;,&quot;explorer&quot;:&quot;https://basescan.org/tx/&quot;,&quot;tokens&quot;:{&quot;USDC&quot;:{&quot;symbol&quot;:&quot;USDC&quot;,&quot;address&quot;:&quot;0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&quot;,&quot;decimals&quot;:6},&quot;ETH&quot;:{&quot;symbol&quot;:&quot;ETH&quot;,&quot;address&quot;:&quot;0x0000000000000000000000000000000000000000&quot;,&quot;decimals&quot;:18},&quot;WETH&quot;:{&quot;symbol&quot;:&quot;WETH&quot;,&quot;address&quot;:&quot;0x4200000000000000000000000000000000000006&quot;,&quot;decimals&quot;:18}}},&quot;42161&quot;:{&quot;id&quot;:42161,&quot;name&quot;:&quot;Arbitrum&quot;,&quot;slug&quot;:&quot;arbitrum&quot;,&quot;explorer&quot;:&quot;https://arbiscan.io/tx/&quot;,&quot;tokens&quot;:{&quot;USDC&quot;:{&quot;symbol&quot;:&quot;USDC&quot;,&quot;address&quot;:&quot;0xaf88d065e77c8cC2239327C5EDb3A432268e5831&quot;,&quot;decimals&quot;:6},&quot;ETH&quot;:{&quot;symbol&quot;:&quot;ETH&quot;,&quot;address&quot;:&quot;0x0000000000000000000000000000000000000000&quot;,&quot;decimals&quot;:18},&quot;WETH&quot;:{&quot;symbol&quot;:&quot;WETH&quot;,&quot;address&quot;:&quot;0x82aF49447D8a07e3bd95BD0d56f35241523fBab1&quot;,&quot;decimals&quot;:18}}}}'
+    data-relay-api="https://api.relay.link/quote/v2"
+    data-fee-recipient="0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0"
+    data-fee-bps="30"
+    data-from-token="ETH"
+    data-to-token="USDC">
+    <div class="card">
+      <h3>Instant Non-Custodial Bridge &amp; Swap</h3>
+      <div class="row-2">
+        <div class="field"><label for="swap-from-chain">From Chain</label><select id="swap-from-chain"><option value="1" >Ethereum</option><option value="10" >Optimism</option><option value="8453" >Base</option><option value="42161" selected>Arbitrum</option></select></div>
+        <div class="field"><label for="swap-from-token">From Token</label><select id="swap-from-token"></select></div>
+      </div>
+      <div class="field"><label for="swap-amount">Amount <span id="swap-in-usd" class="muted">—</span></label><input id="swap-amount" type="text" inputmode="decimal" value="0.1"></div>
+      <div class="row-2">
+        <div class="field"><label for="swap-to-chain">To Chain</label><select id="swap-to-chain"><option value="1" >Ethereum</option><option value="10" >Optimism</option><option value="8453" >Base</option><option value="42161" selected>Arbitrum</option></select></div>
+        <div class="field"><label for="swap-to-token">To Token</label><select id="swap-to-token"></select></div>
+      </div>
+      <div class="swap-actions">
+        <button id="swap-connect-btn" type="button" class="btn">Connect Wallet</button>
+        <button id="swap-exec-btn" type="button" class="btn btn-green" disabled>Execute Swap</button>
+      </div>
+      <div id="swap-status" class="swap-status muted">Initializing live Relay v2 quote…</div>
+    </div>
+    <div class="grid grid-2">
+      <div class="kpi"><div class="label">Estimated Output</div><div id="swap-out" class="val pos">—</div><div id="swap-out-usd" class="sub">—</div></div>
+      <div class="kpi"><div class="label">Estimated Settlement</div><div id="swap-eta" class="val">—</div><div id="swap-steps-count" class="sub">—</div></div>
+      <div class="kpi"><div class="label">Gas + Relayer Fee</div><div id="swap-gas" class="val">—</div><div class="sub">Direct on-chain execution</div></div>
+      <div class="kpi"><div class="label">PerpLab Routing Fee</div><div id="swap-app-fee" class="val warn">0.30%</div><div class="sub">Transparent Relay v2 appFee</div></div>
+    </div>
+  </section>
+        <section class="section card">
+          <h2>Why Traders Use Direct Intent Bridging</h2>
+          <p>Moving collateral between Arbitrum and Arbitrum via Relay v2 avoids manual multi-step CEX withdrawals and slow native bridges. Check live funding spreads right after funding your wallet on the <a href="/hyperliquid-funding-scanner/">Hyperliquid Arbitrage Scanner</a>.</p>
+        </section>
+        <section class="section faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <details><summary>How fast is Swap Arbitrum ETH to USDC?</summary><p>Relay Protocol v2 typically settles Arbitrum → Arbitrum routes in 1–10 seconds once confirmed in your wallet, versus up to 7 days for native optimistic rollup withdrawals.</p></details>
+    <details><summary>What is the total cost to move 0.1 ETH?</summary><p>The live quote above breaks down exact network gas, Relay relayer fee, and PerpLab’s 0.30% routing fee before you sign.</p></details>
+  </section>
+        <section class="section"><div class="pill-grid"><a class="pill-link" href="/swap/base-usdc-to-arbitrum-usdc/">Bridge Base USDC to Arbitrum USDC</a><a class="pill-link" href="/swap/ethereum-usdc-to-arbitrum-usdc/">Bridge Ethereum USDC to Arbitrum USDC</a><a class="pill-link" href="/swap/optimism-usdc-to-arbitrum-usdc/">Bridge Optimism USDC to Arbitrum USDC</a><a class="pill-link" href="/swap/arbitrum-usdc-to-base-usdc/">Bridge Arbitrum USDC to Base USDC</a><a class="pill-link" href="/swap/base-eth-to-arbitrum-usdc/">Swap Base ETH to Arbitrum USDC</a><a class="pill-link" href="/swap/base-eth-to-base-usdc/">Swap Base ETH to USDC</a></div></section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PerpLab</strong> — Free client-side quantitative calculators powered by public Bybit v5, OKX v5, Hyperliquid &amp; Relay Protocol v2 APIs. Not financial advice; leveraged perpetuals carry liquidation risk.</p>
+      <p><a href="/funding-scanner/">Funding Scanner</a> · <a href="/hyperliquid-funding-scanner/">Hyperliquid Arb</a> · <a href="/liquidation-calculator/">Liquidation Calc</a> · <a href="/clmm-impermanent-loss/">CLMM IL</a> · <a href="/position-sizer/">Position Sizer</a> · <a href="/swap/">Bridge &amp; Swap</a> · <a href="/guides/">Guides</a> · <a href="https://github.com/ilyakasterinbn-maker/perp-funding-cli" target="_blank" rel="noopener noreferrer">Open-Source CLI</a> · <a href="/sitemap.xml">Sitemap</a></p>
+      <p class="support-strip">Support / Sponsorship (USDC): Base/EVM <code>0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0</code> · Solana <code>8K6XfMGqYu4URjbsLBrhXjDn3c1mNW3itzXnjk3FcEHG</code></p>
+    </div>
+  </footer>
+  <script type="module" src="/assets/tools.js"></script>
+</body>
+</html>

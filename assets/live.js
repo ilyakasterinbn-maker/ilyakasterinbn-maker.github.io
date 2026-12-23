@@ -1,20 +1,22 @@
 /**
- * Live browser data client for Bybit v5 and OKX v5 public REST APIs.
- * Both APIs support CORS directly from GitHub Pages with zero backend.
+ * Live browser data client for Bybit v5, OKX v5, Hyperliquid, and Relay Protocol v2.
+ * All APIs support CORS directly from GitHub Pages with zero backend and zero API keys.
  */
 const cache = new Map();
 const TTL_MS = 30_000;
 
-async function fetchJson(url, timeoutMs = 6000) {
-  const hit = cache.get(url);
+async function fetchJson(url, options = {}, timeoutMs = 7000) {
+  const isPost = (options.method || 'GET').toUpperCase() === 'POST';
+  const cacheKey = isPost ? `${url}:${options.body || ''}` : url;
+  const hit = cache.get(cacheKey);
   if (hit && Date.now() - hit.ts < TTL_MS) return hit.data;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { signal: ctrl.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    cache.set(url, { ts: Date.now(), data });
+    const res = await fetch(url, { ...options, signal: ctrl.signal });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
+    cache.set(cacheKey, { ts: Date.now(), data });
     return data;
   } finally {
     clearTimeout(timer);
@@ -28,6 +30,7 @@ export async function loadBybitTickers() {
     if (!row.symbol?.endsWith('USDT')) continue;
     const base = row.symbol.slice(0, -4);
     map.set(base, {
+      venue: 'bybit',
       symbol: row.symbol,
       base,
       price: Number(row.lastPrice) || 0,
@@ -41,6 +44,35 @@ export async function loadBybitTickers() {
   return map;
 }
 
+export async function loadHyperliquidTickers() {
+  const json = await fetchJson('https://api.hyperliquid.xyz/info', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type: 'metaAndAssetCtxs' }),
+  });
+  const map = new Map();
+  const universe = json?.[0]?.universe || [];
+  const ctxs = json?.[1] || [];
+  for (let i = 0; i < universe.length; i++) {
+    const u = universe[i];
+    const c = ctxs[i];
+    if (!u || !c) continue;
+    const price = Number(c.markPx || c.midPx || c.oraclePx) || 0;
+    const funding1h = Number(c.funding) || 0;
+    map.set(u.name, {
+      venue: 'hyperliquid',
+      base: u.name,
+      price,
+      funding1h,
+      funding8h: funding1h * 8,
+      volume24h: Number(c.dayNtlVlm) || 0,
+      openInterestUsd: (Number(c.openInterest) || 0) * price,
+      maxLeverage: Number(u.maxLeverage) || 20,
+    });
+  }
+  return map;
+}
+
 export async function loadOkxTickers() {
   const json = await fetchJson('https://www.okx.com/api/v5/market/tickers?instType=SWAP');
   const map = new Map();
@@ -48,6 +80,7 @@ export async function loadOkxTickers() {
     if (!row.instId?.endsWith('-USDT-SWAP')) continue;
     const base = row.instId.replace('-USDT-SWAP', '');
     map.set(base, {
+      venue: 'okx',
       instId: row.instId,
       base,
       price: Number(row.last) || 0,
@@ -59,11 +92,48 @@ export async function loadOkxTickers() {
 
 export async function loadOkxFunding(base) {
   try {
-    const json = await fetchJson(`https://www.okx.com/api/v5/public/funding-rate?instId=${encodeURIComponent(base)}-USDT-SWAP`, 4500);
+    const json = await fetchJson(`https://www.okx.com/api/v5/public/funding-rate?instId=${encodeURIComponent(base)}-USDT-SWAP`, {}, 4500);
     const row = json?.data?.[0];
     return row ? Number(row.fundingRate) || 0 : null;
   } catch {
     return null;
+  }
+}
+
+export async function fetchRelayQuote({
+  apiUrl = 'https://api.relay.link/quote/v2',
+  user,
+  originChainId,
+  destinationChainId,
+  originCurrency,
+  destinationCurrency,
+  amountAtomic,
+  feeRecipient,
+  feeBps = 30,
+}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12_000);
+  try {
+    const res = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: ctrl.signal,
+      body: JSON.stringify({
+        user,
+        originChainId: Number(originChainId),
+        destinationChainId: Number(destinationChainId),
+        originCurrency,
+        destinationCurrency,
+        amount: String(amountAtomic),
+        tradeType: 'EXACT_INPUT',
+        appFees: feeRecipient ? [{ recipient: feeRecipient, fee: String(feeBps) }] : [],
+      }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(data?.message || `Relay HTTP ${res.status}`);
+    return data;
+  } finally {
+    clearTimeout(timer);
   }
 }
 

@@ -1,5 +1,5 @@
-import { calcClmmIL, calcFundingArb, calcPerpTrade, calcPositionSize } from './math.js';
-import { fmtPct, fmtPrice, fmtUsd, loadBybitTickers, loadOkxFunding, loadOkxTickers } from './live.js';
+import { calcClmmIL, calcFundingArb, calcPerpTrade, calcPositionSize, findBestVenueArb } from './math.js';
+import { fetchRelayQuote, fmtPct, fmtPrice, fmtUsd, loadBybitTickers, loadHyperliquidTickers, loadOkxFunding, loadOkxTickers } from './live.js';
 
 const $ = (id) => document.getElementById(id);
 const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
@@ -60,8 +60,8 @@ function initLiquidationCalc() {
     const exchange = $('liq-ex')?.value || 'bybit';
     const fundingPct = Number($('liq-fund')?.value) || 0;
     const hoursHeld = Number($('liq-hours')?.value) || 24;
-    const makerFeeBps = 2.0;
-    const takerFeeBps = exchange === 'bybit' ? 5.5 : 5.0;
+    const makerFeeBps = exchange === 'hyperliquid' ? 1.5 : 2.0;
+    const takerFeeBps = exchange === 'bybit' ? 5.5 : (exchange === 'hyperliquid' ? 4.5 : 5.0);
 
     const r = calcPerpTrade({
       side, entry, exit, leverage, margin, marginMode,
@@ -102,9 +102,12 @@ function initLiquidationCalc() {
   root.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', compute));
   compute();
 
-  // Pull live price & funding rate from Bybit
-  loadBybitTickers().then((map) => {
-    const t = map.get(coinSym);
+  // Pull live price & funding rate from Bybit (fallback to Hyperliquid if missing)
+  Promise.all([
+    loadBybitTickers().catch(() => new Map()),
+    loadHyperliquidTickers().catch(() => new Map()),
+  ]).then(([bybitMap, hlMap]) => {
+    const t = bybitMap.get(coinSym) || hlMap.get(coinSym);
     if (!t) return;
     if ($('liq-entry') && !params.get('entry')) $('liq-entry').value = String(t.price);
     if ($('liq-exit') && !params.get('exit')) {
@@ -112,8 +115,9 @@ function initLiquidationCalc() {
       $('liq-exit').value = String(Number((t.price * mult).toPrecision(5)));
     }
     if ($('liq-fund')) $('liq-fund').value = (t.funding8h * 100).toFixed(4);
-    setTxt('live-coin-price', `${fmtPrice(t.price)} (${fmtPct(t.change24hPct, 2)} 24h)`);
-    setTxt('feed-status', 'LIVE: Bybit v5');
+    const chg = Number.isFinite(t.change24hPct) ? ` (${fmtPct(t.change24hPct, 2)} 24h)` : '';
+    setTxt('live-coin-price', `${fmtPrice(t.price)}${chg}`);
+    setTxt('feed-status', bybitMap.has(coinSym) ? 'LIVE: Bybit v5' : 'LIVE: Hyperliquid');
     compute();
   }).catch(() => {});
 }
@@ -146,47 +150,105 @@ function initFundingScanner() {
   root.querySelectorAll('input').forEach((el) => el.addEventListener('input', updateBox));
   updateBox();
 
-  Promise.all([loadBybitTickers(), loadOkxTickers().catch(() => new Map())]).then(async ([bybitMap, okxMap]) => {
-    if (focusCoin && bybitMap.has(focusCoin)) {
+  Promise.all([
+    loadBybitTickers().catch(() => new Map()),
+    loadOkxTickers().catch(() => new Map()),
+    loadHyperliquidTickers().catch(() => new Map()),
+  ]).then(async ([bybitMap, okxMap, hlMap]) => {
+    if (focusCoin && (bybitMap.has(focusCoin) || hlMap.has(focusCoin))) {
       const b = bybitMap.get(focusCoin);
-      const okxF = await loadOkxFunding(focusCoin);
-      if (bIn) bIn.value = (b.funding8h * 100).toFixed(4);
-      if (oIn && okxF !== null) oIn.value = (okxF * 100).toFixed(4);
-      setTxt('feed-status', okxF !== null ? 'LIVE: Bybit + OKX' : 'LIVE: Bybit v5');
+      const h = hlMap.get(focusCoin);
+      const okxF = okxMap.has(focusCoin) ? await loadOkxFunding(focusCoin) : null;
+      if (bIn && b) bIn.value = (b.funding8h * 100).toFixed(4);
+      if (oIn) {
+        if (okxF !== null) oIn.value = (okxF * 100).toFixed(4);
+        else if (h) oIn.value = (h.funding8h * 100).toFixed(4);
+      }
       updateBox();
     }
 
-    const tbody = $('funding-body');
-    if (!tbody) return;
-    const rows = Array.from(bybitMap.values())
-      .filter((r) => r.volume24h > 2_000_000)
-      .sort((a, b) => Math.abs(b.funding8h) - Math.abs(a.funding8h))
-      .slice(0, 30);
+    const activeBadge = [
+      bybitMap.size ? 'Bybit' : null,
+      hlMap.size ? 'HL' : null,
+      okxMap.size ? 'OKX' : null,
+    ].filter(Boolean).join(' + ');
+    if (activeBadge) setTxt('feed-status', `LIVE: ${activeBadge}`);
 
-    // Fetch OKX funding rates for top 10 by abs funding in parallel
+    const fundingSyms = new Set((root.dataset.fundingSyms || '').split(',').filter(Boolean));
+    const renderRows = (tbodyId, candidates) => {
+      const tbody = $(tbodyId);
+      if (!tbody) return;
+      tbody.innerHTML = candidates.map((r) => {
+        const bCls = (r.bybit8h ?? 0) >= 0 ? 'pos' : 'neg';
+        const hCls = (r.hl8h ?? 0) >= 0 ? 'pos' : 'neg';
+        const be = Number.isFinite(r.arb?.breakevenDays) ? `${r.arb.breakevenDays.toFixed(1)}d` : '—';
+        const symCell = fundingSyms.has(r.base)
+          ? `<a href="/funding/${r.base.toLowerCase()}-usdt/"><strong>${r.base}</strong></a>`
+          : `<strong>${r.base}</strong>`;
+        return `<tr>
+          <td>${symCell}</td>
+          <td class="num">${fmtPrice(r.price)}</td>
+          <td class="num ${r.bybit8h !== null ? bCls : 'muted'}">${r.bybit8h !== null ? fmtPct(r.bybit8h * 100, 4) : '—'}</td>
+          <td class="num ${r.hl8h !== null ? hCls : 'muted'}">${r.hl8h !== null ? fmtPct(r.hl8h * 100, 4) : '—'}</td>
+          <td class="num">${r.okx8h !== null ? fmtPct(r.okx8h * 100, 4) : '—'}</td>
+          <td class="num">${r.arb ? `${r.arb.spreadBps8h.toFixed(2)} bps` : '—'}</td>
+          <td class="num ${r.arb && r.arb.annualizedAprPct > 10 ? 'pos' : 'warn'}">${r.arb ? fmtPct(r.arb.annualizedAprPct, 1) : '—'}</td>
+          <td class="num">${be}</td>
+          <td class="num">${r.arb ? `${r.arb.longVenue} → ${r.arb.shortVenue}` : '—'}</td>
+        </tr>`;
+      }).join('');
+    };
+
+    const needStd = $('funding-body');
+    const needHl = $('hl-funding-body');
+    if (!needStd && !needHl) return;
+
+    const allSyms = new Set([...bybitMap.keys(), ...hlMap.keys()]);
+    const pre = [];
+    for (const sym of allSyms) {
+      const b = bybitMap.get(sym) || null;
+      const h = hlMap.get(sym) || null;
+      const vol = Math.max(b?.volume24h || 0, h?.volume24h || 0);
+      if (vol < 2_000_000) continue;
+      if (!b && !h) continue;
+      const roughSpread = (b && h) ? Math.abs(b.funding8h - h.funding8h) : Math.abs((b || h).funding8h);
+      pre.push({ base: sym, b, h, oTicker: okxMap.get(sym) || null, roughSpread });
+    }
+    pre.sort((a, b) => b.roughSpread - a.roughSpread);
+    const shortlist = pre.slice(0, 30);
+
     const okxRates = new Map();
-    await Promise.all(rows.slice(0, 10).filter((r) => okxMap.has(r.base)).map(async (r) => {
-      const f = await loadOkxFunding(r.base);
-      if (f !== null) okxRates.set(r.base, f);
-    }));
+    await Promise.all(
+      shortlist.slice(0, 14).filter((r) => r.oTicker).map(async (r) => {
+        const f = await loadOkxFunding(r.base);
+        if (f !== null) okxRates.set(r.base, f);
+      })
+    );
 
-    tbody.innerHTML = rows.map((r) => {
-      const apr = r.funding8h * 3 * 365 * 100;
-      const okxF = okxRates.has(r.base) ? okxRates.get(r.base) : null;
-      const spreadBps = okxF !== null ? Math.abs(r.funding8h - okxF) * 10000 : null;
-      const cls = r.funding8h >= 0 ? 'pos' : 'neg';
-      return `<tr>
-        <td><a href="/funding/${r.base.toLowerCase()}-usdt/"><strong>${r.base}</strong></a></td>
-        <td class="num">${fmtPrice(r.price)}</td>
-        <td class="num ${cls}">${fmtPct(r.funding8h * 100, 4)}</td>
-        <td class="num ${cls}">${fmtPct(apr, 1)}</td>
-        <td class="num">${okxF !== null ? fmtPct(okxF * 100, 4) : '—'}</td>
-        <td class="num">${spreadBps !== null ? `${spreadBps.toFixed(2)} bps` : '—'}</td>
-        <td class="num">${fmtUsd(r.volume24h, 0)}</td>
-        <td class="num">${r.funding8h >= 0 ? 'Short Bybit' : 'Long Bybit'}</td>
-      </tr>`;
-    }).join('');
-    setTxt('feed-status', 'LIVE: Bybit + OKX');
+    const cap = Number($('arb-cap')?.value) || 10000;
+    const lev = Number($('arb-lev')?.value) || 2;
+    const enriched = shortlist.map((r) => {
+      const quotes = {};
+      if (r.b) quotes.bybit = r.b.funding8h;
+      if (r.h) quotes.hyperliquid = r.h.funding8h;
+      if (okxRates.has(r.base)) quotes.okx = okxRates.get(r.base);
+      const arb = findBestVenueArb(quotes, { capital: cap, leverage: lev });
+      return {
+        base: r.base,
+        price: r.h?.price || r.b?.price || 0,
+        bybit8h: r.b?.funding8h ?? null,
+        hl8h: r.h?.funding8h ?? null,
+        okx8h: okxRates.has(r.base) ? okxRates.get(r.base) : null,
+        arb,
+      };
+    });
+
+    enriched.sort((a, b) => (b.arb?.annualizedAprPct || 0) - (a.arb?.annualizedAprPct || 0));
+    if (needStd) renderRows('funding-body', enriched);
+    if (needHl) {
+      const hlOnly = enriched.filter((r) => r.hl8h !== null && (r.bybit8h !== null || r.okx8h !== null));
+      renderRows('hl-funding-body', hlOnly);
+    }
   }).catch(() => {});
 }
 
@@ -357,10 +419,214 @@ function initPositionSizer() {
   compute();
 }
 
+function toAtomic(amountStr, decimals) {
+  const clean = String(amountStr || '').trim();
+  if (!/^\d*(?:\.\d*)?$/.test(clean) || clean === '' || clean === '.') return null;
+  const [wholeRaw = '0', fracRaw = ''] = clean.split('.');
+  const whole = wholeRaw || '0';
+  const frac = fracRaw.slice(0, decimals).padEnd(decimals, '0');
+  const val = BigInt(whole) * (10n ** BigInt(decimals)) + BigInt(frac || '0');
+  return val > 0n ? val.toString() : null;
+}
+
+function initSwapBridge() {
+  const root = $('swap-tool');
+  if (!root) return;
+  let chains;
+  try { chains = JSON.parse(root.dataset.chains || '{}'); } catch { return; }
+  const apiUrl = root.dataset.relayApi || 'https://api.relay.link/quote/v2';
+  const feeRecipient = root.dataset.feeRecipient || '';
+  const feeBps = Number(root.dataset.feeBps || 30);
+  const PLACEHOLDER_USER = '0x04C47BACa7ffb1678ac27a5D1D1f21277851eAf0';
+
+  const fromChainEl = $('swap-from-chain');
+  const toChainEl = $('swap-to-chain');
+  const fromTokEl = $('swap-from-token');
+  const toTokEl = $('swap-to-token');
+  const amtEl = $('swap-amount');
+  const connectBtn = $('swap-connect-btn');
+  const execBtn = $('swap-exec-btn');
+  const statusEl = $('swap-status');
+
+  let connectedAccount = null;
+  let lastQuote = null;
+  let quoteSeq = 0;
+
+  const setStatus = (msg, cls = 'muted') => {
+    if (!statusEl) return;
+    statusEl.className = `swap-status ${cls}`;
+    statusEl.textContent = msg;
+  };
+
+  const populateTokens = (chainSel, tokSel, preferred) => {
+    if (!chainSel || !tokSel) return;
+    const ch = chains[chainSel.value];
+    if (!ch) return;
+    const cur = preferred || tokSel.value;
+    const keys = Object.keys(ch.tokens || {});
+    tokSel.innerHTML = keys.map((k) => `<option value="${k}">${k}</option>`).join('');
+    if (keys.includes(cur)) tokSel.value = cur;
+  };
+
+  populateTokens(fromChainEl, fromTokEl, root.dataset.fromToken);
+  populateTokens(toChainEl, toTokEl, root.dataset.toToken);
+
+  const requestQuote = async () => {
+    const seq = ++quoteSeq;
+    const fromCh = chains[fromChainEl?.value];
+    const toCh = chains[toChainEl?.value];
+    const fromTok = fromCh?.tokens?.[fromTokEl?.value];
+    const toTok = toCh?.tokens?.[toTokEl?.value];
+    if (!fromCh || !toCh || !fromTok || !toTok) return;
+    if (fromCh.id === toCh.id && fromTok.address === toTok.address) {
+      lastQuote = null;
+      setTxt('swap-out', '—');
+      setStatus('Select different source and destination chain or token.', 'warn');
+      if (execBtn) execBtn.disabled = true;
+      return;
+    }
+    const atomic = toAtomic(amtEl?.value, fromTok.decimals);
+    if (!atomic) {
+      lastQuote = null;
+      setTxt('swap-out', '—');
+      setStatus('Enter a valid amount greater than 0.', 'warn');
+      if (execBtn) execBtn.disabled = true;
+      return;
+    }
+
+    setStatus('Fetching live Relay Protocol quote…', 'muted');
+    if (execBtn) execBtn.disabled = true;
+    try {
+      const q = await fetchRelayQuote({
+        apiUrl,
+        user: connectedAccount || PLACEHOLDER_USER,
+        originChainId: fromCh.id,
+        destinationChainId: toCh.id,
+        originCurrency: fromTok.address,
+        destinationCurrency: toTok.address,
+        amountAtomic: atomic,
+        feeRecipient,
+        feeBps,
+      });
+      if (seq !== quoteSeq) return;
+      lastQuote = q;
+      const outFmt = q?.details?.currencyOut?.amountFormatted;
+      const outUsd = q?.details?.currencyOut?.amountUsd;
+      const inUsd = q?.details?.currencyIn?.amountUsd;
+      const eta = q?.details?.timeEstimate;
+      const gasUsd = Number(q?.fees?.gas?.amountUsd || 0);
+      const relayerUsd = Number(q?.fees?.relayer?.amountUsd || 0);
+      const appFeeUsd = Number(q?.fees?.app?.amountUsd || 0);
+      const appFeeFmt = q?.fees?.app?.amountFormatted;
+      const appFeeSym = q?.fees?.app?.currency?.symbol || '';
+
+      setTxt('swap-out', outFmt ? `${Number(outFmt).toFixed(toTok.decimals === 6 ? 4 : 6)} ${toTok.symbol}` : '—');
+      setTxt('swap-out-usd', outUsd ? `≈ $${Number(outUsd).toFixed(2)}` : '—');
+      setTxt('swap-in-usd', inUsd ? `Input ≈ $${Number(inUsd).toFixed(2)}` : '—');
+      setTxt('swap-eta', Number.isFinite(eta) ? `~${Math.max(1, Math.round(eta))} sec` : '—');
+      setTxt('swap-gas', `$${(gasUsd + relayerUsd).toFixed(3)}`);
+      setTxt('swap-app-fee', appFeeFmt ? `${appFeeFmt} ${appFeeSym} ($${appFeeUsd.toFixed(2)})` : `${(feeBps / 100).toFixed(2)}%`);
+      setTxt('swap-steps-count', `${(q?.steps || []).length} tx step${(q?.steps || []).length === 1 ? '' : 's'}`);
+      setStatus(
+        connectedAccount
+          ? `Ready to execute from ${connectedAccount.slice(0, 6)}…${connectedAccount.slice(-4)} (${(q?.steps || []).length} wallet confirmations).`
+          : 'Live quote ready. Connect a wallet to execute non-custodially.',
+        'pos'
+      );
+      if (execBtn) execBtn.disabled = !connectedAccount || !(q?.steps?.length);
+      setTxt('feed-status', 'LIVE: Relay v2');
+    } catch (e) {
+      if (seq !== quoteSeq) return;
+      lastQuote = null;
+      setTxt('swap-out', '—');
+      setStatus(`Quote error: ${e.message || 'Unable to fetch quote'}`, 'neg');
+      if (execBtn) execBtn.disabled = true;
+    }
+  };
+
+  let debounce;
+  const scheduleQuote = () => {
+    clearTimeout(debounce);
+    debounce = setTimeout(requestQuote, 350);
+  };
+
+  fromChainEl?.addEventListener('change', () => { populateTokens(fromChainEl, fromTokEl); scheduleQuote(); });
+  toChainEl?.addEventListener('change', () => { populateTokens(toChainEl, toTokEl); scheduleQuote(); });
+  fromTokEl?.addEventListener('change', scheduleQuote);
+  toTokEl?.addEventListener('change', scheduleQuote);
+  amtEl?.addEventListener('input', scheduleQuote);
+
+  connectBtn?.addEventListener('click', async () => {
+    if (!window.ethereum) {
+      setStatus('No browser wallet detected. Install MetaMask, Rabby, or Coinbase Wallet.', 'warn');
+      return;
+    }
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      connectedAccount = accounts?.[0] || null;
+      if (connectedAccount) {
+        connectBtn.textContent = `${connectedAccount.slice(0, 6)}…${connectedAccount.slice(-4)}`;
+        await requestQuote();
+      }
+    } catch (e) {
+      setStatus(`Wallet connection cancelled: ${e.message || e}`, 'warn');
+    }
+  });
+
+  execBtn?.addEventListener('click', async () => {
+    if (!window.ethereum || !connectedAccount || !lastQuote?.steps?.length) return;
+    execBtn.disabled = true;
+    try {
+      const fromCh = chains[fromChainEl.value];
+      const targetHex = `0x${Number(fromCh.id).toString(16)}`;
+      try {
+        await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: targetHex }] });
+      } catch (swErr) {
+        setStatus(`Please switch your wallet to ${fromCh.name} (chainId ${fromCh.id}) and retry.`, 'warn');
+        execBtn.disabled = false;
+        return;
+      }
+      await requestQuote();
+      if (!lastQuote?.steps?.length) return;
+
+      const hashes = [];
+      for (const step of lastQuote.steps) {
+        for (const item of (step.items || [])) {
+          if (step.kind !== 'transaction' || !item?.data) continue;
+          setStatus(`Confirm "${step.action || step.id}" in your wallet…`, 'warn');
+          const txParams = {
+            from: connectedAccount,
+            to: item.data.to,
+            data: item.data.data || '0x',
+            value: item.data.value ? (String(item.data.value).startsWith('0x') ? item.data.value : `0x${BigInt(item.data.value).toString(16)}`) : '0x0',
+          };
+          const hash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [txParams] });
+          hashes.push(hash);
+        }
+      }
+      if (hashes.length) {
+        const lastHash = hashes[hashes.length - 1];
+        const link = fromCh.explorer ? `${fromCh.explorer}${lastHash}` : '';
+        statusEl.className = 'swap-status pos';
+        statusEl.innerHTML = link
+          ? `Submitted ${hashes.length} transaction(s). Latest: <a href="${link}" target="_blank" rel="noopener noreferrer">${lastHash.slice(0, 10)}…${lastHash.slice(-6)}</a>`
+          : `Submitted ${hashes.length} transaction(s): ${lastHash}`;
+      }
+    } catch (e) {
+      setStatus(`Execution failed/cancelled: ${e.message || e}`, 'neg');
+    } finally {
+      execBtn.disabled = false;
+    }
+  });
+
+  requestQuote();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initTickerStrip();
   initLiquidationCalc();
   initFundingScanner();
   initClmmCalc();
   initPositionSizer();
+  initSwapBridge();
 });
