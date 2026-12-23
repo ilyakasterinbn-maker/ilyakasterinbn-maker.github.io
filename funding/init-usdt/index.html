@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>INITUSDT Live Funding Rate &amp; Arbitrage Calculator | PerpLab</title>
   <meta name="description" content="Live INIT perpetual funding rate on Bybit vs OKX with annualized carry APR, delta-neutral sizing, and round-trip fee breakeven.">
+  <meta name="google-site-verification" content="2k4SQpjT8ufIPgMkhKOYFGorrfJyZKkWMVlV5s2sOhA">
   <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/funding/init-usdt/">
   <meta property="og:title" content="INITUSDT Live Funding Rate &amp; Arbitrage Calculator | PerpLab">
   <meta property="og:description" content="Live INIT perpetual funding rate on Bybit vs OKX with annualized carry APR, delta-neutral sizing, and round-trip fee breakeven.">
@@ -13,7 +14,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="/assets/app.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"INIT Funding Rate Arbitrage","url":"https://ilyakasterinbn-maker.github.io/funding/init-usdt/","description":"Live INITUSDT funding rate comparison.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does INITUSDT funding rate arbitrage work?","acceptedAnswer":{"@type":"Answer","text":"Open an equal-notional short on the exchange with the higher positive funding rate (e.g., OKX) and long on the exchange with the lower rate (Bybit). Price moves offset while you collect the net 8h spread."}},{"@type":"Question","name":"What is the typical breakeven time for INIT carry trades?","acceptedAnswer":{"@type":"Answer","text":"With 2× leverage per leg and standard taker fees (10.5 bps combined per leg round-trip), a 3.77 bps 8h spread breaks even in approximately 1.9 days."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does INITUSDT funding rate arbitrage work?","acceptedAnswer":{"@type":"Answer","text":"Open an equal-notional short on the exchange with the higher positive funding rate (e.g., OKX) and long on the exchange with the lower rate (Bybit). Price moves offset while you collect the net 8h spread."}},{"@type":"Question","name":"What is the typical breakeven time for INIT carry trades?","acceptedAnswer":{"@type":"Answer","text":"With 2× leverage per leg and standard taker fees (10.5 bps combined per leg round-trip), a 3.37 bps 8h spread breaks even in approximately 2.1 days."}}]}</script>
 </head>
 <body>
   <header class="topbar">
@@ -35,8 +36,8 @@
           <div class="field"><label for="arb-lev">Leverage per Leg</label><input id="arb-lev" type="number" value="2" min="1" max="10" step="1"></div>
         </div>
         <div class="row-2">
-          <div class="field"><label for="arb-bybit">Bybit 8h Rate (%)</label><input id="arb-bybit" type="number" step="0.0001" value="-0.0686"></div>
-          <div class="field"><label for="arb-okx">OKX 8h Rate (%)</label><input id="arb-okx" type="number" step="0.0001" value="-0.0309"></div>
+          <div class="field"><label for="arb-bybit">Bybit 8h Rate (%)</label><input id="arb-bybit" type="number" step="0.0001" value="-0.0613"></div>
+          <div class="field"><label for="arb-okx">OKX 8h Rate (%)</label><input id="arb-okx" type="number" step="0.0001" value="-0.0276"></div>
         </div>
         <p class="muted" style="font-size:12.5px">Capital splits 50/50 between Bybit and OKX. Fees use taker rates (5.5 bps Bybit + 5.0 bps OKX each way).</p>
       </div>
@@ -71,7 +72,7 @@
         <section class="section faq">
     <h2 class="section-title">Frequently Asked Questions</h2>
     <details><summary>How does INITUSDT funding rate arbitrage work?</summary><p>Open an equal-notional short on the exchange with the higher positive funding rate (e.g., OKX) and long on the exchange with the lower rate (Bybit). Price moves offset while you collect the net 8h spread.</p></details>
-    <details><summary>What is the typical breakeven time for INIT carry trades?</summary><p>With 2× leverage per leg and standard taker fees (10.5 bps combined per leg round-trip), a 3.77 bps 8h spread breaks even in approximately 1.9 days.</p></details>
+    <details><summary>What is the typical breakeven time for INIT carry trades?</summary><p>With 2× leverage per leg and standard taker fees (10.5 bps combined per leg round-trip), a 3.37 bps 8h spread breaks even in approximately 2.1 days.</p></details>
   </section>
         <section class="section"><div class="pill-grid"><a class="pill-link" href="/calc/init-liquidation-calculator/">INIT Liquidation Calc →</a><a class="pill-link" href="/funding/btc-usdt/">BTC Funding</a><a class="pill-link" href="/funding/eth-usdt/">ETH Funding</a><a class="pill-link" href="/funding/sol-usdt/">SOL Funding</a><a class="pill-link" href="/funding/xrp-usdt/">XRP Funding</a><a class="pill-link" href="/funding/doge-usdt/">DOGE Funding</a><a class="pill-link" href="/funding/sui-usdt/">SUI Funding</a></div></section>
   </main>
