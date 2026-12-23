@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="/assets/app.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ENA Liquidation Calculator","url":"https://ilyakasterinbn-maker.github.io/calc/ena-liquidation-calculator/","description":"Exact ENAUSDT perpetual liquidation calculator.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the ENAUSDT liquidation price at 10× leverage?","acceptedAnswer":{"@type":"Answer","text":"Using a $1,000 isolated long position at $0.11975 with 1.00% MMR and 5.5 bps taker fee, estimated liquidation is $0.10893 (9.04% below entry)."}},{"@type":"Question","name":"How much are trading fees on a $10,000 ENA perpetual trade?","acceptedAnswer":{"@type":"Answer","text":"At VIP-0 taker rates, opening and closing a $10,000 ENAUSDT notional costs $11.00 on Bybit (5.5 bps each way) or $10.00 on OKX (5.0 bps each way). Maker limit orders reduce round-trip cost to $4.00."}},{"@type":"Question","name":"Does ENAUSDT funding rate affect liquidation?","acceptedAnswer":{"@type":"Answer","text":"Yes. When funding is positive, longs pay shorts every 8 hours from margin balance, gradually pulling the isolated liquidation price closer to entry on multi-day holds."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the ENAUSDT liquidation price at 10× leverage?","acceptedAnswer":{"@type":"Answer","text":"Using a $1,000 isolated long position at $0.11985 with 1.00% MMR and 5.5 bps taker fee, estimated liquidation is $0.10902 (9.04% below entry)."}},{"@type":"Question","name":"How much are trading fees on a $10,000 ENA perpetual trade?","acceptedAnswer":{"@type":"Answer","text":"At VIP-0 taker rates, opening and closing a $10,000 ENAUSDT notional costs $11.00 on Bybit (5.5 bps each way) or $10.00 on OKX (5.0 bps each way). Maker limit orders reduce round-trip cost to $4.00."}},{"@type":"Question","name":"Does ENAUSDT funding rate affect liquidation?","acceptedAnswer":{"@type":"Answer","text":"Yes. When funding is positive, longs pay shorts every 8 hours from margin balance, gradually pulling the isolated liquidation price closer to entry on multi-day holds."}}]}</script>
 </head>
 <body>
   <header class="topbar">
@@ -26,11 +26,11 @@
   </header>
   <main class="container">
 <div class="breadcrumbs"><a href="/">Home</a> / <a href="/liquidation-calculator/">Liquidation Calc</a> / ENA</div>
-        <section class="hero"><h1>ENA (ENA) Perpetual Liquidation Calculator</h1><p>Calculate exact ENAUSDT isolated &amp; cross liquidation prices, trading fees, and funding cost at live Bybit prices ($0.11975 snapshot, 1.00% base MMR).</p></section>
+        <section class="hero"><h1>ENA (ENA) Perpetual Liquidation Calculator</h1><p>Calculate exact ENAUSDT isolated &amp; cross liquidation prices, trading fees, and funding cost at live Bybit prices ($0.11985 snapshot, 1.00% base MMR).</p></section>
         <section id="liq-tool" data-sym="ENA" data-mmr="0.01" class="tool-layout">
     <div class="card">
       <div class="field">
-        <label>Side <span id="live-coin-price" class="muted">$0.11975</span></label>
+        <label>Side <span id="live-coin-price" class="muted">$0.11985</span></label>
         <div class="seg">
           <button id="btn-long" type="button" class="active-long">Long</button>
           <button id="btn-short" type="button">Short</button>
@@ -45,8 +45,8 @@
         </div>
       </div>
       <div class="row-2">
-        <div class="field"><label for="liq-entry">Entry Price (USD)</label><input id="liq-entry" type="number" step="any" value="0.11975"></div>
-        <div class="field"><label for="liq-exit">Exit Price (USD)</label><input id="liq-exit" type="number" step="any" value="0.12574"></div>
+        <div class="field"><label for="liq-entry">Entry Price (USD)</label><input id="liq-entry" type="number" step="any" value="0.11985"></div>
+        <div class="field"><label for="liq-exit">Exit Price (USD)</label><input id="liq-exit" type="number" step="any" value="0.12584"></div>
       </div>
       <div class="row-2">
         <div class="field"><label for="liq-margin">Margin (USDT)</label><input id="liq-margin" type="number" step="any" value="1000"></div>
@@ -81,7 +81,7 @@
         <section class="section card">
           <h2>Worked ENAUSDT Long Examples ($1,000 Margin, +5% Move)</h2>
           <div class="table-wrap"><table><thead><tr><th class="num">Leverage</th><th class="num">Position Size</th><th class="num">Liq Price</th><th class="num">Move to Liq</th><th class="num">Bybit RT Fee</th><th class="num">Net PnL (24h)</th></tr></thead>
-          <tbody><tr><td class="num"><strong>5×</strong></td><td class="num">$5,000.00</td><td class="num">$0.09683</td><td class="num warn">19.14%</td><td class="num">$5.64</td><td class="num pos">$243.61</td></tr><tr><td class="num"><strong>10×</strong></td><td class="num">$10,000.00</td><td class="num">$0.10893</td><td class="num warn">9.04%</td><td class="num">$11.28</td><td class="num pos">$487.23</td></tr><tr><td class="num"><strong>20×</strong></td><td class="num">$20,000.00</td><td class="num">$0.11498</td><td class="num warn">3.98%</td><td class="num">$22.55</td><td class="num pos">$974.45</td></tr><tr><td class="num"><strong>50×</strong></td><td class="num">$50,000.00</td><td class="num">$0.11861</td><td class="num warn">0.95%</td><td class="num">$56.38</td><td class="num pos">$2,436.13</td></tr></tbody></table></div>
+          <tbody><tr><td class="num"><strong>5×</strong></td><td class="num">$5,000.00</td><td class="num">$0.09692</td><td class="num warn">19.14%</td><td class="num">$5.64</td><td class="num pos">$243.61</td></tr><tr><td class="num"><strong>10×</strong></td><td class="num">$10,000.00</td><td class="num">$0.10902</td><td class="num warn">9.04%</td><td class="num">$11.28</td><td class="num pos">$487.22</td></tr><tr><td class="num"><strong>20×</strong></td><td class="num">$20,000.00</td><td class="num">$0.11507</td><td class="num warn">3.98%</td><td class="num">$22.55</td><td class="num pos">$974.45</td></tr><tr><td class="num"><strong>50×</strong></td><td class="num">$50,000.00</td><td class="num">$0.11871</td><td class="num warn">0.95%</td><td class="num">$56.38</td><td class="num pos">$2,436.12</td></tr></tbody></table></div>
         </section>
         <section class="cta-band">
     <div>
@@ -97,7 +97,7 @@
   </section>
         <section class="section faq">
     <h2 class="section-title">Frequently Asked Questions</h2>
-    <details><summary>What is the ENAUSDT liquidation price at 10× leverage?</summary><p>Using a $1,000 isolated long position at $0.11975 with 1.00% MMR and 5.5 bps taker fee, estimated liquidation is $0.10893 (9.04% below entry).</p></details>
+    <details><summary>What is the ENAUSDT liquidation price at 10× leverage?</summary><p>Using a $1,000 isolated long position at $0.11985 with 1.00% MMR and 5.5 bps taker fee, estimated liquidation is $0.10902 (9.04% below entry).</p></details>
     <details><summary>How much are trading fees on a $10,000 ENA perpetual trade?</summary><p>At VIP-0 taker rates, opening and closing a $10,000 ENAUSDT notional costs $11.00 on Bybit (5.5 bps each way) or $10.00 on OKX (5.0 bps each way). Maker limit orders reduce round-trip cost to $4.00.</p></details>
     <details><summary>Does ENAUSDT funding rate affect liquidation?</summary><p>Yes. When funding is positive, longs pay shorts every 8 hours from margin balance, gradually pulling the isolated liquidation price closer to entry on multi-day holds.</p></details>
   </section>
