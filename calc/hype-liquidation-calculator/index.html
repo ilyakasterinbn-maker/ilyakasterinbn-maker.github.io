@@ -15,7 +15,7 @@
   <link rel="alternate" type="application/rss+xml" title="PerpLab Guides &amp; Updates" href="/feed.xml">
   <link rel="stylesheet" href="/assets/app.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HYPE Liquidation Calculator","url":"https://ilyakasterinbn-maker.github.io/calc/hype-liquidation-calculator/","description":"Exact HYPEUSDT perpetual liquidation calculator.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the HYPEUSDT liquidation price at 10× leverage?","acceptedAnswer":{"@type":"Answer","text":"Using a $1,000 isolated long position at $66.273 with 1.00% MMR and 5.5 bps taker fee, estimated liquidation is $60.285 (9.04% below entry)."}},{"@type":"Question","name":"How much are trading fees on a $10,000 HYPE perpetual trade?","acceptedAnswer":{"@type":"Answer","text":"At VIP-0 taker rates, opening and closing a $10,000 HYPEUSDT notional costs $11.00 on Bybit (5.5 bps each way) or $10.00 on OKX (5.0 bps each way). Maker limit orders reduce round-trip cost to $4.00."}},{"@type":"Question","name":"Does HYPEUSDT funding rate affect liquidation?","acceptedAnswer":{"@type":"Answer","text":"Yes. When funding is positive, longs pay shorts every 8 hours from margin balance, gradually pulling the isolated liquidation price closer to entry on multi-day holds."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the HYPEUSDT liquidation price at 10× leverage?","acceptedAnswer":{"@type":"Answer","text":"Using a $1,000 isolated long position at $69.270 with 1.00% MMR and 5.5 bps taker fee, estimated liquidation is $63.011 (9.04% below entry)."}},{"@type":"Question","name":"How much are trading fees on a $10,000 HYPE perpetual trade?","acceptedAnswer":{"@type":"Answer","text":"At VIP-0 taker rates, opening and closing a $10,000 HYPEUSDT notional costs $11.00 on Bybit (5.5 bps each way) or $10.00 on OKX (5.0 bps each way). Maker limit orders reduce round-trip cost to $4.00."}},{"@type":"Question","name":"Does HYPEUSDT funding rate affect liquidation?","acceptedAnswer":{"@type":"Answer","text":"Yes. When funding is positive, longs pay shorts every 8 hours from margin balance, gradually pulling the isolated liquidation price closer to entry on multi-day holds."}}]}</script>
 </head>
 <body>
   <header class="topbar">
@@ -27,11 +27,11 @@
   </header>
   <main class="container">
 <div class="breadcrumbs"><a href="/">Home</a> / <a href="/liquidation-calculator/">Liquidation Calc</a> / HYPE</div>
-        <section class="hero"><h1>HYPE (HYPE) Perpetual Liquidation Calculator</h1><p>Calculate exact HYPEUSDT isolated &amp; cross liquidation prices, trading fees, and funding cost at live Bybit prices ($66.273 snapshot, 1.00% base MMR).</p></section>
+        <section class="hero"><h1>HYPE (HYPE) Perpetual Liquidation Calculator</h1><p>Calculate exact HYPEUSDT isolated &amp; cross liquidation prices, trading fees, and funding cost at live Bybit prices ($69.270 snapshot, 1.00% base MMR).</p></section>
         <section id="liq-tool" data-sym="HYPE" data-mmr="0.01" class="tool-layout">
     <div class="card">
       <div class="field">
-        <label>Side <span id="live-coin-price" class="muted">$66.273</span></label>
+        <label>Side <span id="live-coin-price" class="muted">$69.270</span></label>
         <div class="seg">
           <button id="btn-long" type="button" class="active-long">Long</button>
           <button id="btn-short" type="button">Short</button>
@@ -46,8 +46,8 @@
         </div>
       </div>
       <div class="row-2">
-        <div class="field"><label for="liq-entry">Entry Price (USD)</label><input id="liq-entry" type="number" step="any" value="66.273"></div>
-        <div class="field"><label for="liq-exit">Exit Price (USD)</label><input id="liq-exit" type="number" step="any" value="69.587"></div>
+        <div class="field"><label for="liq-entry">Entry Price (USD)</label><input id="liq-entry" type="number" step="any" value="69.27"></div>
+        <div class="field"><label for="liq-exit">Exit Price (USD)</label><input id="liq-exit" type="number" step="any" value="72.733"></div>
       </div>
       <div class="row-2">
         <div class="field"><label for="liq-margin">Margin (USDT)</label><input id="liq-margin" type="number" step="any" value="1000"></div>
@@ -59,7 +59,7 @@
         </div>
         <div class="field"><label for="liq-hours">Hold Time (hours)</label><input id="liq-hours" type="number" min="0" step="8" value="24"></div>
       </div>
-      <div class="field"><label for="liq-fund">8h Funding Rate (%)</label><input id="liq-fund" type="number" step="0.0001" value="0.0057"></div>
+      <div class="field"><label for="liq-fund">8h Funding Rate (%)</label><input id="liq-fund" type="number" step="0.0001" value="0.0017"></div>
     </div>
     <div>
       <div class="grid grid-2" style="margin-bottom:16px">
@@ -82,7 +82,7 @@
         <section class="section card">
           <h2>Worked HYPEUSDT Long Examples ($1,000 Margin, +5% Move)</h2>
           <div class="table-wrap"><table><thead><tr><th class="num">Leverage</th><th class="num">Position Size</th><th class="num">Liq Price</th><th class="num">Move to Liq</th><th class="num">Bybit RT Fee</th><th class="num">Net PnL (24h)</th></tr></thead>
-          <tbody><tr><td class="num"><strong>5×</strong></td><td class="num">$5,000.00</td><td class="num">$53.591</td><td class="num warn">19.14%</td><td class="num">$5.64</td><td class="num pos">$243.50</td></tr><tr><td class="num"><strong>10×</strong></td><td class="num">$10,000.00</td><td class="num">$60.285</td><td class="num warn">9.04%</td><td class="num">$11.28</td><td class="num pos">$487.00</td></tr><tr><td class="num"><strong>20×</strong></td><td class="num">$20,000.00</td><td class="num">$63.632</td><td class="num warn">3.98%</td><td class="num">$22.55</td><td class="num pos">$974.00</td></tr><tr><td class="num"><strong>50×</strong></td><td class="num">$50,000.00</td><td class="num">$65.640</td><td class="num warn">0.95%</td><td class="num">$56.38</td><td class="num pos">$2,435.01</td></tr></tbody></table></div>
+          <tbody><tr><td class="num"><strong>5×</strong></td><td class="num">$5,000.00</td><td class="num">$56.014</td><td class="num warn">19.14%</td><td class="num">$5.64</td><td class="num pos">$244.11</td></tr><tr><td class="num"><strong>10×</strong></td><td class="num">$10,000.00</td><td class="num">$63.011</td><td class="num warn">9.04%</td><td class="num">$11.27</td><td class="num pos">$488.22</td></tr><tr><td class="num"><strong>20×</strong></td><td class="num">$20,000.00</td><td class="num">$66.510</td><td class="num warn">3.98%</td><td class="num">$22.55</td><td class="num pos">$976.44</td></tr><tr><td class="num"><strong>50×</strong></td><td class="num">$50,000.00</td><td class="num">$68.609</td><td class="num warn">0.95%</td><td class="num">$56.38</td><td class="num pos">$2,441.10</td></tr></tbody></table></div>
         </section>
         <section class="cta-band">
     <div>
@@ -98,7 +98,7 @@
   </section>
         <section class="section faq">
     <h2 class="section-title">Frequently Asked Questions</h2>
-    <details><summary>What is the HYPEUSDT liquidation price at 10× leverage?</summary><p>Using a $1,000 isolated long position at $66.273 with 1.00% MMR and 5.5 bps taker fee, estimated liquidation is $60.285 (9.04% below entry).</p></details>
+    <details><summary>What is the HYPEUSDT liquidation price at 10× leverage?</summary><p>Using a $1,000 isolated long position at $69.270 with 1.00% MMR and 5.5 bps taker fee, estimated liquidation is $63.011 (9.04% below entry).</p></details>
     <details><summary>How much are trading fees on a $10,000 HYPE perpetual trade?</summary><p>At VIP-0 taker rates, opening and closing a $10,000 HYPEUSDT notional costs $11.00 on Bybit (5.5 bps each way) or $10.00 on OKX (5.0 bps each way). Maker limit orders reduce round-trip cost to $4.00.</p></details>
     <details><summary>Does HYPEUSDT funding rate affect liquidation?</summary><p>Yes. When funding is positive, longs pay shorts every 8 hours from margin balance, gradually pulling the isolated liquidation price closer to entry on multi-day holds.</p></details>
   </section>
