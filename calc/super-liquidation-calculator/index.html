@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PUMPFUN (PUMPFUN) Liquidation &amp; Perp Fee Calculator | PerpLab</title>
-  <meta name="description" content="Live PUMPFUNUSDT liquidation price, margin, maker/taker fees, and funding PnL calculator for Bybit and OKX futures (1.00% MMR).">
+  <title>SUPER (SUPER) Liquidation &amp; Perp Fee Calculator | PerpLab</title>
+  <meta name="description" content="Live SUPERUSDT liquidation price, margin, maker/taker fees, and funding PnL calculator for Bybit and OKX futures (1.00% MMR).">
   <meta name="google-site-verification" content="2k4SQpjT8ufIPgMkhKOYFGorrfJyZKkWMVlV5s2sOhA">
-  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/calc/pumpfun-liquidation-calculator/">
-  <meta property="og:title" content="PUMPFUN (PUMPFUN) Liquidation &amp; Perp Fee Calculator | PerpLab">
-  <meta property="og:description" content="Live PUMPFUNUSDT liquidation price, margin, maker/taker fees, and funding PnL calculator for Bybit and OKX futures (1.00% MMR).">
+  <link rel="canonical" href="https://ilyakasterinbn-maker.github.io/calc/super-liquidation-calculator/">
+  <meta property="og:title" content="SUPER (SUPER) Liquidation &amp; Perp Fee Calculator | PerpLab">
+  <meta property="og:description" content="Live SUPERUSDT liquidation price, margin, maker/taker fees, and funding PnL calculator for Bybit and OKX futures (1.00% MMR).">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/calc/pumpfun-liquidation-calculator/">
+  <meta property="og:url" content="https://ilyakasterinbn-maker.github.io/calc/super-liquidation-calculator/">
   <meta name="twitter:card" content="summary">
   <link rel="alternate" type="application/rss+xml" title="PerpLab Guides &amp; Updates" href="/feed.xml">
   <link rel="stylesheet" href="/assets/app.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PUMPFUN Liquidation Calculator","url":"https://ilyakasterinbn-maker.github.io/calc/pumpfun-liquidation-calculator/","description":"Exact PUMPFUNUSDT perpetual liquidation calculator.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the PUMPFUNUSDT liquidation price at 10× leverage?","acceptedAnswer":{"@type":"Answer","text":"Using a $1,000 isolated long position at $0.00312 with 1.00% MMR and 5.5 bps taker fee, estimated liquidation is $0.00284 (9.04% below entry)."}},{"@type":"Question","name":"How much are trading fees on a $10,000 PUMPFUN perpetual trade?","acceptedAnswer":{"@type":"Answer","text":"At VIP-0 taker rates, opening and closing a $10,000 PUMPFUNUSDT notional costs $11.00 on Bybit (5.5 bps each way) or $10.00 on OKX (5.0 bps each way). Maker limit orders reduce round-trip cost to $4.00."}},{"@type":"Question","name":"Does PUMPFUNUSDT funding rate affect liquidation?","acceptedAnswer":{"@type":"Answer","text":"Yes. When funding is positive, longs pay shorts every 8 hours from margin balance, gradually pulling the isolated liquidation price closer to entry on multi-day holds."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SUPER Liquidation Calculator","url":"https://ilyakasterinbn-maker.github.io/calc/super-liquidation-calculator/","description":"Exact SUPERUSDT perpetual liquidation calculator.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the SUPERUSDT liquidation price at 10× leverage?","acceptedAnswer":{"@type":"Answer","text":"Using a $1,000 isolated long position at $0.09853 with 1.00% MMR and 5.5 bps taker fee, estimated liquidation is $0.08963 (9.04% below entry)."}},{"@type":"Question","name":"How much are trading fees on a $10,000 SUPER perpetual trade?","acceptedAnswer":{"@type":"Answer","text":"At VIP-0 taker rates, opening and closing a $10,000 SUPERUSDT notional costs $11.00 on Bybit (5.5 bps each way) or $10.00 on OKX (5.0 bps each way). Maker limit orders reduce round-trip cost to $4.00."}},{"@type":"Question","name":"Does SUPERUSDT funding rate affect liquidation?","acceptedAnswer":{"@type":"Answer","text":"Yes. When funding is positive, longs pay shorts every 8 hours from margin balance, gradually pulling the isolated liquidation price closer to entry on multi-day holds."}}]}</script>
 </head>
 <body>
   <header class="topbar">
@@ -26,12 +26,12 @@
     </div>
   </header>
   <main class="container">
-<div class="breadcrumbs"><a href="/">Home</a> / <a href="/liquidation-calculator/">Liquidation Calc</a> / PUMPFUN</div>
-        <section class="hero"><h1>PUMPFUN (PUMPFUN) Perpetual Liquidation Calculator</h1><p>Calculate exact PUMPFUNUSDT isolated &amp; cross liquidation prices, trading fees, and funding cost at live Bybit prices ($0.00312 snapshot, 1.00% base MMR).</p></section>
-        <section id="liq-tool" data-sym="PUMPFUN" data-mmr="0.01" class="tool-layout">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/liquidation-calculator/">Liquidation Calc</a> / SUPER</div>
+        <section class="hero"><h1>SUPER (SUPER) Perpetual Liquidation Calculator</h1><p>Calculate exact SUPERUSDT isolated &amp; cross liquidation prices, trading fees, and funding cost at live Bybit prices ($0.09853 snapshot, 1.00% base MMR).</p></section>
+        <section id="liq-tool" data-sym="SUPER" data-mmr="0.01" class="tool-layout">
     <div class="card">
       <div class="field">
-        <label>Side <span id="live-coin-price" class="muted">$0.00312</span></label>
+        <label>Side <span id="live-coin-price" class="muted">$0.09853</span></label>
         <div class="seg">
           <button id="btn-long" type="button" class="active-long">Long</button>
           <button id="btn-short" type="button">Short</button>
@@ -46,8 +46,8 @@
         </div>
       </div>
       <div class="row-2">
-        <div class="field"><label for="liq-entry">Entry Price (USD)</label><input id="liq-entry" type="number" step="any" value="0.003117"></div>
-        <div class="field"><label for="liq-exit">Exit Price (USD)</label><input id="liq-exit" type="number" step="any" value="0.0032729"></div>
+        <div class="field"><label for="liq-entry">Entry Price (USD)</label><input id="liq-entry" type="number" step="any" value="0.09853"></div>
+        <div class="field"><label for="liq-exit">Exit Price (USD)</label><input id="liq-exit" type="number" step="any" value="0.10346"></div>
       </div>
       <div class="row-2">
         <div class="field"><label for="liq-margin">Margin (USDT)</label><input id="liq-margin" type="number" step="any" value="1000"></div>
@@ -59,7 +59,7 @@
         </div>
         <div class="field"><label for="liq-hours">Hold Time (hours)</label><input id="liq-hours" type="number" min="0" step="8" value="24"></div>
       </div>
-      <div class="field"><label for="liq-fund">8h Funding Rate (%)</label><input id="liq-fund" type="number" step="0.0001" value="0.0025"></div>
+      <div class="field"><label for="liq-fund">8h Funding Rate (%)</label><input id="liq-fund" type="number" step="0.0001" value="-0.1378"></div>
     </div>
     <div>
       <div class="grid grid-2" style="margin-bottom:16px">
@@ -69,7 +69,7 @@
         <div class="kpi"><div class="label">Trading Fees / Funding</div><div id="out-fees" class="val">—</div><div class="sub">Funding PnL: <span id="out-fund">—</span> · <span id="out-mmr">—</span></div></div>
       </div>
       <div class="card">
-        <h3>PUMPFUNUSDT Leverage Risk Matrix (Isolated, $1,000 Margin)</h3>
+        <h3>SUPERUSDT Leverage Risk Matrix (Isolated, $1,000 Margin)</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th class="num">Lev</th><th class="num">Notional</th><th class="num">Liq Price</th><th class="num">Distance</th><th class="num">RT Fees</th><th class="num">Net PnL</th></tr></thead>
@@ -80,14 +80,14 @@
     </div>
   </section>
         <section class="section card">
-          <h2>Worked PUMPFUNUSDT Long Examples ($1,000 Margin, +5% Move)</h2>
+          <h2>Worked SUPERUSDT Long Examples ($1,000 Margin, +5% Move)</h2>
           <div class="table-wrap"><table><thead><tr><th class="num">Leverage</th><th class="num">Position Size</th><th class="num">Liq Price</th><th class="num">Move to Liq</th><th class="num">Bybit RT Fee</th><th class="num">Net PnL (24h)</th></tr></thead>
-          <tbody><tr><td class="num"><strong>5×</strong></td><td class="num">$5,000.00</td><td class="num">$0.00252</td><td class="num warn">19.14%</td><td class="num">$5.64</td><td class="num pos">$243.99</td></tr><tr><td class="num"><strong>10×</strong></td><td class="num">$10,000.00</td><td class="num">$0.00284</td><td class="num warn">9.04%</td><td class="num">$11.28</td><td class="num pos">$487.98</td></tr><tr><td class="num"><strong>20×</strong></td><td class="num">$20,000.00</td><td class="num">$0.00299</td><td class="num warn">3.98%</td><td class="num">$22.55</td><td class="num pos">$975.95</td></tr><tr><td class="num"><strong>50×</strong></td><td class="num">$50,000.00</td><td class="num">$0.00309</td><td class="num warn">0.95%</td><td class="num">$56.38</td><td class="num pos">$2,439.88</td></tr></tbody></table></div>
+          <tbody><tr><td class="num"><strong>5×</strong></td><td class="num">$5,000.00</td><td class="num">$0.07967</td><td class="num warn">19.14%</td><td class="num">$5.64</td><td class="num pos">$265.03</td></tr><tr><td class="num"><strong>10×</strong></td><td class="num">$10,000.00</td><td class="num">$0.08963</td><td class="num warn">9.04%</td><td class="num">$11.28</td><td class="num pos">$530.07</td></tr><tr><td class="num"><strong>20×</strong></td><td class="num">$20,000.00</td><td class="num">$0.09460</td><td class="num warn">3.98%</td><td class="num">$22.55</td><td class="num pos">$1,060.13</td></tr><tr><td class="num"><strong>50×</strong></td><td class="num">$50,000.00</td><td class="num">$0.09759</td><td class="num warn">0.95%</td><td class="num">$56.38</td><td class="num pos">$2,650.34</td></tr></tbody></table></div>
         </section>
         <section class="cta-band">
     <div>
-      <h3>Trade PUMPFUNUSDT Perpetuals</h3>
-      <p>Check live orderbook depth and maker fee tiers for PUMPFUN before entering leveraged positions.</p>
+      <h3>Trade SUPERUSDT Perpetuals</h3>
+      <p>Check live orderbook depth and maker fee tiers for SUPER before entering leveraged positions.</p>
     </div>
     <div class="cta-actions">
       <a class="btn btn-green" href="/swap/base-usdc-to-arbitrum-usdc/">Bridge USDC Now</a>
@@ -98,11 +98,11 @@
   </section>
         <section class="section faq">
     <h2 class="section-title">Frequently Asked Questions</h2>
-    <details><summary>What is the PUMPFUNUSDT liquidation price at 10× leverage?</summary><p>Using a $1,000 isolated long position at $0.00312 with 1.00% MMR and 5.5 bps taker fee, estimated liquidation is $0.00284 (9.04% below entry).</p></details>
-    <details><summary>How much are trading fees on a $10,000 PUMPFUN perpetual trade?</summary><p>At VIP-0 taker rates, opening and closing a $10,000 PUMPFUNUSDT notional costs $11.00 on Bybit (5.5 bps each way) or $10.00 on OKX (5.0 bps each way). Maker limit orders reduce round-trip cost to $4.00.</p></details>
-    <details><summary>Does PUMPFUNUSDT funding rate affect liquidation?</summary><p>Yes. When funding is positive, longs pay shorts every 8 hours from margin balance, gradually pulling the isolated liquidation price closer to entry on multi-day holds.</p></details>
+    <details><summary>What is the SUPERUSDT liquidation price at 10× leverage?</summary><p>Using a $1,000 isolated long position at $0.09853 with 1.00% MMR and 5.5 bps taker fee, estimated liquidation is $0.08963 (9.04% below entry).</p></details>
+    <details><summary>How much are trading fees on a $10,000 SUPER perpetual trade?</summary><p>At VIP-0 taker rates, opening and closing a $10,000 SUPERUSDT notional costs $11.00 on Bybit (5.5 bps each way) or $10.00 on OKX (5.0 bps each way). Maker limit orders reduce round-trip cost to $4.00.</p></details>
+    <details><summary>Does SUPERUSDT funding rate affect liquidation?</summary><p>Yes. When funding is positive, longs pay shorts every 8 hours from margin balance, gradually pulling the isolated liquidation price closer to entry on multi-day holds.</p></details>
   </section>
-        <section class="section"><div class="pill-grid"><a class="pill-link" href="/funding/pumpfun-usdt/">PUMPFUN Funding Arbitrage →</a><a class="pill-link" href="/calc/btc-liquidation-calculator/">BTC Calc</a><a class="pill-link" href="/calc/eth-liquidation-calculator/">ETH Calc</a><a class="pill-link" href="/calc/sol-liquidation-calculator/">SOL Calc</a><a class="pill-link" href="/calc/xrp-liquidation-calculator/">XRP Calc</a><a class="pill-link" href="/calc/doge-liquidation-calculator/">DOGE Calc</a><a class="pill-link" href="/calc/sui-liquidation-calculator/">SUI Calc</a></div></section>
+        <section class="section"><div class="pill-grid"><a class="pill-link" href="/funding/super-usdt/">SUPER Funding Arbitrage →</a><a class="pill-link" href="/calc/btc-liquidation-calculator/">BTC Calc</a><a class="pill-link" href="/calc/eth-liquidation-calculator/">ETH Calc</a><a class="pill-link" href="/calc/sol-liquidation-calculator/">SOL Calc</a><a class="pill-link" href="/calc/xrp-liquidation-calculator/">XRP Calc</a><a class="pill-link" href="/calc/doge-liquidation-calculator/">DOGE Calc</a><a class="pill-link" href="/calc/sui-liquidation-calculator/">SUI Calc</a></div></section>
   </main>
   <footer class="footer">
     <div class="container">
